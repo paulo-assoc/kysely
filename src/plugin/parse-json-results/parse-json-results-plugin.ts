@@ -34,14 +34,11 @@ type ObjectStrategy = 'in-place' | 'create'
  * when creating a new `Kysely` instance:
  *
  * ```ts
- * import * as Sqlite from 'better-sqlite3'
- * import { Kysely, ParseJSONResultsPlugin, SqliteDialect } from 'kysely'
+ * import { Kysely, ParseJSONResultsPlugin } from 'kysely'
  * import type { Database } from 'type-editor' // imaginary module
  *
  * const db = new Kysely<Database>({
- *   dialect: new SqliteDialect({
- *     database: new Sqlite(':memory:'),
- *   }),
+ *   dialect,
  *   plugins: [new ParseJSONResultsPlugin()],
  * })
  * ```
@@ -50,20 +47,10 @@ type ObjectStrategy = 'in-place' | 'create'
  *
  * ```ts
  * import { ParseJSONResultsPlugin } from 'kysely'
- * import { jsonArrayFrom } from 'kysely/helpers/sqlite'
  *
  * const result = await db
  *   .selectFrom('person')
- *   .select((eb) => [
- *     'id',
- *     'first_name',
- *     'last_name',
- *     jsonArrayFrom(
- *       eb.selectFrom('pet')
- *         .whereRef('owner_id', '=', 'person.id')
- *         .select(['name', 'species'])
- *     ).as('pets')
- *   ])
+ *   .select(['id', 'first_name', 'last_name', 'pets'])
  *   .withPlugin(new ParseJSONResultsPlugin())
  *   .execute()
  * ```

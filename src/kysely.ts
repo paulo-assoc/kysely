@@ -65,8 +65,7 @@ Symbol.asyncDispose ??= Symbol('Symbol.asyncDispose')
  * This example assumes your database has a "person" table:
  *
  * ```ts
- * import * as Sqlite from 'better-sqlite3'
- * import { type Generated, Kysely, SqliteDialect } from 'kysely'
+ * import { type Dialect, type Generated, Kysely } from 'kysely'
  *
  * interface Database {
  *   person: {
@@ -76,10 +75,10 @@ Symbol.asyncDispose ??= Symbol('Symbol.asyncDispose')
  *   }
  * }
  *
+ * declare const dialect: Dialect
+ *
  * const db = new Kysely<Database>({
- *   dialect: new SqliteDialect({
- *     database: new Sqlite(':memory:'),
- *   })
+ *   dialect
  * })
  * ```
  *
@@ -643,14 +642,11 @@ export interface KyselyConfig {
    * Setting up built-in logging for preferred log levels:
    *
    * ```ts
-   * import * as Sqlite from 'better-sqlite3'
-   * import { Kysely, SqliteDialect } from 'kysely'
+   * import { Kysely } from 'kysely'
    * import type { Database } from 'type-editor' // imaginary module
    *
    * const db = new Kysely<Database>({
-   *   dialect: new SqliteDialect({
-   *     database: new Sqlite(':memory:'),
-   *   }),
+   *   dialect,
    *   log: ['query', 'error']
    * })
    * ```
@@ -658,14 +654,11 @@ export interface KyselyConfig {
    * Setting up custom logging:
    *
    * ```ts
-   * import * as Sqlite from 'better-sqlite3'
-   * import { Kysely, SqliteDialect } from 'kysely'
+   * import { Kysely } from 'kysely'
    * import type { Database } from 'type-editor' // imaginary module
    *
    * const db = new Kysely<Database>({
-   *   dialect: new SqliteDialect({
-   *     database: new Sqlite(':memory:'),
-   *   }),
+   *   dialect,
    *   log(event): void {
    *     if (event.level === 'query') {
    *       console.log(event.query.sql)

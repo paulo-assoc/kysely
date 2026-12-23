@@ -38,18 +38,14 @@ export interface Migration {
  * ```ts
  * import { promises as fs } from 'node:fs'
  * import path from 'node:path'
- * import * as Sqlite from 'better-sqlite3'
  * import {
  *   FileMigrationProvider,
  *   Kysely,
- *   Migrator,
- *   SqliteDialect
+ *   Migrator
  * } from 'kysely'
  *
  * const db = new Kysely<any>({
- *   dialect: new SqliteDialect({
- *     database: Sqlite(':memory:')
- *   })
+ *   dialect
  * })
  *
  * const migrator = new Migrator({
@@ -118,7 +114,6 @@ export interface Migration {
 //    * ```ts
 //    * import { promises as fs } from 'node:fs'
 //    * import path from 'node:path'
-//    * import * as Sqlite from 'better-sqlite3'
 //    * import { FileMigrationProvider, Migrator } from 'kysely'
 //    *
 //    * const migrator = new Migrator({

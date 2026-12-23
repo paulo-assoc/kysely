@@ -7,9 +7,8 @@ import { DialectAdapter } from './dialect-adapter.js'
 /**
  * A Dialect is the glue between Kysely and the underlying database engine.
  *
- * See the built-in {@link PostgresDialect} as an example of a dialect.
- * Users can implement their own dialects and use them by passing it
- * in the {@link KyselyConfig.dialect} property.
+ * Use the Cosmos DB for NoSQL dialect implementation with the
+ * {@link KyselyConfig.dialect} property.
  */
 export interface Dialect {
   /**

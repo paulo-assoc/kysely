@@ -291,22 +291,14 @@ export interface SelectQueryBuilder<DB, TB extends keyof DB, O>
    *
    * ```ts
    * import { NotNull } from 'kysely'
-   * import { jsonObjectFrom } from 'kysely/helpers/postgres'
    *
    * const persons = db
    *   .selectFrom('person')
    *   .select((eb) => [
    *     'last_name',
-   *      // Let's assume we know the person has at least one
-   *      // pet. We can use the `.$notNull()` method to make
-   *      // the expression not null. You could just as well
-   *      // add `pet` to the `$narrowType` call below.
-   *      jsonObjectFrom(
-   *        eb.selectFrom('pet')
-   *          .selectAll()
-   *          .limit(1)
-   *          .whereRef('person.id', '=', 'pet.owner_id')
-   *      ).$notNull().as('pet')
+   *     // Assuming every person has a favorite pet, make the property
+   *     // non-null in this query's result type.
+   *     eb.ref('favorite_pet').$notNull().as('favorite_pet')
    *   ])
    *   .where('last_name', 'is not', null)
    *   // $narrowType can be used to narrow the output type.

@@ -53,13 +53,12 @@ export interface CamelCasePluginOptions {
  * A plugin that converts snake_case identifiers in the database into
  * camelCase in the JavaScript side.
  *
- * For example let's assume we have a table called `person_table`
- * with columns `first_name` and `last_name` in the database. When
+ * For example let's assume we have a container called `person_table`
+ * with properties `first_name` and `last_name` in the database. When
  * using `CamelCasePlugin` we would setup Kysely like this:
  *
  * ```ts
- * import * as Sqlite from 'better-sqlite3'
- * import { CamelCasePlugin, Kysely, SqliteDialect } from 'kysely'
+ * import { CamelCasePlugin, Kysely } from 'kysely'
  *
  * interface CamelCasedDatabase {
  *   userMetadata: {
@@ -69,9 +68,7 @@ export interface CamelCasePluginOptions {
  * }
  *
  * const db = new Kysely<CamelCasedDatabase>({
- *   dialect: new SqliteDialect({
- *     database: new Sqlite(':memory:'),
- *   }),
+ *   dialect,
  *   plugins: [new CamelCasePlugin()],
  * })
  *
@@ -85,10 +82,10 @@ export interface CamelCasePluginOptions {
  * }
  * ```
  *
- * The generated SQL (SQLite):
+ * The generated Cosmos DB query:
  *
  * ```sql
- * select "first_name", "last_name" from "user_metadata" where "first_name" = ?
+ * select first_name, last_name from user_metadata where first_name = @0
  * ```
  *
  * As you can see from the example, __everything__ needs to be defined

@@ -37,19 +37,15 @@ import { HandleEmptyInListsOptions } from './handle-empty-in-lists.js'
  * handle this.
  *
  * ```ts
- * import Sqlite from 'better-sqlite3'
  * import {
  *   HandleEmptyInListsPlugin,
  *   Kysely,
- *   replaceWithNoncontingentExpression,
- *   SqliteDialect,
+ *   replaceWithNoncontingentExpression
  * } from 'kysely'
  * import type { Database } from 'type-editor' // imaginary module
  *
  * const db = new Kysely<Database>({
- *   dialect: new SqliteDialect({
- *     database: new Sqlite(':memory:'),
- *   }),
+ *   dialect,
  *   plugins: [
  *     new HandleEmptyInListsPlugin({
  *       strategy: replaceWithNoncontingentExpression
@@ -65,10 +61,10 @@ import { HandleEmptyInListsOptions } from './handle-empty-in-lists.js'
  *   .execute()
  * ```
  *
- * The generated SQL (SQLite):
+ * The generated Cosmos DB query:
  *
  * ```sql
- * select * from "person" where 1 = 0 and 1 = 1
+ * select * from person where 1 = 0 and 1 = 1
  * ```
  *
  * The following strategy does the following:
@@ -86,19 +82,15 @@ import { HandleEmptyInListsOptions } from './handle-empty-in-lists.js'
  * is required to avoid database errors with non-string values.
  *
  * ```ts
- * import Sqlite from 'better-sqlite3'
  * import {
  *   HandleEmptyInListsPlugin,
  *   Kysely,
- *   pushValueIntoList,
- *   SqliteDialect
+ *   pushValueIntoList
  * } from 'kysely'
  * import type { Database } from 'type-editor' // imaginary module
  *
  * const db = new Kysely<Database>({
- *   dialect: new SqliteDialect({
- *     database: new Sqlite(':memory:'),
- *   }),
+ *   dialect,
  *   plugins: [
  *     new HandleEmptyInListsPlugin({
  *       strategy: pushValueIntoList('__kysely_no_values_were_provided__') // choose a unique value for not in. has to be something with zero chance being in the data.
@@ -114,28 +106,21 @@ import { HandleEmptyInListsOptions } from './handle-empty-in-lists.js'
  *   .execute()
  * ```
  *
- * The generated SQL (SQLite):
+ * The generated Cosmos DB query:
  *
  * ```sql
- * select * from "person" where "id" in (null) and cast("first_name" as char) not in ('__kysely_no_values_were_provided__')
+ * select * from person where id in (null) and cast(first_name as char) not in ('__kysely_no_values_were_provided__')
  * ```
  *
  * The following custom strategy throws an error when an empty list is encountered
  * to avoid unnecessary requests to the database:
  *
  * ```ts
- * import Sqlite from 'better-sqlite3'
- * import {
- *   HandleEmptyInListsPlugin,
- *   Kysely,
- *   SqliteDialect
- * } from 'kysely'
+ * import { HandleEmptyInListsPlugin, Kysely } from 'kysely'
  * import type { Database } from 'type-editor' // imaginary module
  *
  * const db = new Kysely<Database>({
- *   dialect: new SqliteDialect({
- *     database: new Sqlite(':memory:'),
- *   }),
+ *   dialect,
  *   plugins: [
  *     new HandleEmptyInListsPlugin({
  *       strategy: () => {
