@@ -1,5 +1,5 @@
-const fs = require('fs')
-const path = require('path')
+import fs from 'node:fs'
+import path from 'node:path'
 
 function forEachFile(dir, callback) {
   const files = fs.readdirSync(dir).filter((it) => it !== '.' && it !== '..')
@@ -19,4 +19,4 @@ function isDir(file) {
   return fs.lstatSync(file).isDirectory()
 }
 
-module.exports = forEachFile
+export default forEachFile

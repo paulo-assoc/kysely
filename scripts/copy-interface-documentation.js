@@ -11,10 +11,12 @@
  * people are happy reading docs from the small hovering window.
  */
 
-const fs = require('fs')
-const path = require('path')
-const forEachFile = require('./util/for-each-file')
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import forEachFile from './util/for-each-file.js'
 
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const DIST_PATH = path.join(__dirname, '..', 'dist')
 
 const PROPERTY_REGEX = /^\s+(?:get )?(?:readonly )?(?:abstract )?(\w+)[\(:<]/

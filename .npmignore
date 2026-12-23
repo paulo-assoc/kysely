@@ -11,7 +11,7 @@ test
 .prettierrc.json
 docker-compose.yml
 docs-theme.css
-package-lock.json
+nub.lock
 tsconfig-base.json
 tsconfig.json
 CONTRIBUTING.md

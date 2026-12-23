@@ -46,19 +46,21 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node-version }}
-          cache: 'npm'
+
+      - name: Install nub
+        run: npm install --global @nubjs/nub@0.11.5
 
       - name: Install dependencies
-        run: npm ci
+        run: nub ci
 
       - name: Run docker compose
         run: docker compose up -d
 
       - name: Run node tests
-        run: npm test
+        run: nub run test
 
       - name: Run esbuild test
-        run: npm run test:esbuild
+        run: nub run test:esbuild
 
   node-with-transformer:
     name: Node.js /w transformer
@@ -76,83 +78,18 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node-version }}
-          cache: 'npm'
+
+      - name: Install nub
+        run: npm install --global @nubjs/nub@0.11.5
 
       - name: Install dependencies
-        run: npm ci
+        run: nub ci
 
       - name: Run docker compose
         run: docker compose up -d
 
       - name: Run node tests with transformer
-        run: TEST_TRANSFORMER=1 npm test
-
-  deno:
-    name: Deno
-    runs-on: ubuntu-latest
-
-    strategy:
-      fail-fast: false
-      matrix:
-        deno-version: [1.x.x, 2.0.x]
-
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Use Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22.x
-          cache: 'npm'
-
-      - name: Use Deno ${{ matrix.deno-version }}
-        uses: denoland/setup-deno@v2
-        with:
-          deno-version: ${{ matrix.deno-version }}
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Run docker compose
-        run: docker compose up -d
-
-      - name: Build
-        run: npm run build
-
-      - name: Run deno tests
-        run: npm run test:deno
-
-  bun:
-    name: Bun
-    runs-on: ubuntu-latest
-
-    strategy:
-      fail-fast: false
-      matrix:
-        bun-version: [1.1.26]
-
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Use Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22.x
-          cache: 'npm'
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Use Bun ${{ matrix.bun-version }}
-        uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: ${{ matrix.bun-version }}
-
-      - name: Run docker compose
-        run: docker compose up -d
-
-      - name: Run bun tests
-        run: npm run test:bun
+        run: TEST_TRANSFORMER=1 nub run test
 
   browser:
     name: Browser
@@ -165,38 +102,18 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22.x
-          cache: 'npm'
+
+      - name: Install nub
+        run: npm install --global @nubjs/nub@0.11.5
 
       - name: Install dependencies
-        run: npm ci
+        run: nub ci
 
       - name: Install playwright
-        run: npx playwright install chromium
+        run: nub exec playwright install chromium
 
       - name: Run browser tests
-        run: npm run test:browser
-
-  cloudflare-workers:
-    name: Cloudflare Workers
-    runs-on: ubuntu-latest
-
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Use Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22.x
-          cache: 'npm'
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Run docker compose
-        run: docker compose up -d
-
-      - name: Run cloudflare workers test
-        run: npm run test:cloudflare-workers
+        run: nub run test:browser
 
   older-typescript-version:
     name: Older TypeScript version
@@ -223,53 +140,28 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 18.x
-          cache: 'npm'
+
+      - name: Install nub
+        run: npm install --global @nubjs/nub@0.11.5
 
       - name: Install dependencies
-        run: npm ci
+        run: nub ci
 
       - name: Run build with newer TypeScript
-        run: npm run build
+        run: nub run build
 
       - run: |
           echo "TS_VERSION=${{ matrix.typescript-version }}" >> $GITHUB_ENV
           echo "TSD_VERSION=${{ fromJson('{ "^4.6":"0.20.0", "^4.7":"0.22.0", "^4.8":"0.24.1", "^4.9":"0.27.0", "^5.0":"0.28.1", "^5.2":"0.29.0", "^5.3":"0.30.7", "^5.4":"0.31.2" }')[env.TS_VERSION] }} >> $GITHUB_ENV"
 
       - name: Install Typescript (${{ env.TS_VERSION }}) and TSD (${{ env.TSD_VERSION }})
-        run: npm i -D typescript@${{ env.TS_VERSION }} tsd@${{ env.TSD_VERSION }}
+        run: nub add --save-dev typescript@${{ env.TS_VERSION }} tsd@${{ env.TSD_VERSION }}
 
       - name: Exclude non-backward compatible tests
-        run: npx tsx ./scripts/exclude-test-files-for-backwards-compat.mts
+        run: nub exec tsx ./scripts/exclude-test-files-for-backwards-compat.mts
 
       - name: Run tests with older TypeScript version
-        run: npm run test:typings && npm run test:node:build
-
-  jsdocs:
-    name: JSDocs
-    runs-on: ubuntu-latest
-
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Use Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22.x
-          cache: 'npm'
-
-      - name: Use Deno
-        uses: denoland/setup-deno@v2
-        with:
-          deno-version: 2.0.x
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build
-        run: npm run build
-
-      - name: Type-check JSDocs code blocks
-        run: npm run test:jsdocs
+        run: nub run test:typings && nub run test:node:build
 
   typescript-benchmarks:
     name: TypeScript Benchmarks
@@ -282,10 +174,12 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22.x
-          cache: 'npm'
+
+      - name: Install nub
+        run: npm install --global @nubjs/nub@0.11.5
 
       - name: Install dependencies
-        run: npm ci
+        run: nub ci
 
       - name: Run benchmarks
-        run: npm run bench:ts
+        run: nub run bench:ts

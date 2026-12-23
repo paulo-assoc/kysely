@@ -4,11 +4,13 @@
  * missing exports there.
  */
 
-const fs = require('node:fs')
-const path = require('node:path')
-const forEachFile = require('./util/for-each-file')
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import forEachFile from './util/for-each-file.js'
 
 let errorsFound = false
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
 function checkExports(dir) {
   const indexFileContents = fs.readFileSync(
