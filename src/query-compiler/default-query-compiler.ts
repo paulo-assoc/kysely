@@ -53,6 +53,7 @@ import {
   isDate,
   isBigInt,
   isTemporalInstant,
+  serializeTemporalInstant,
   isTemporalZonedDateTime,
   isTemporalPlainDateTime,
 } from '../util/object-utils.js';
@@ -301,7 +302,7 @@ export class DefaultQueryCompiler extends OperationNodeVisitor implements QueryC
   }
 
   protected override visitInsertQuery(node: InsertQueryNode): void {
-    const rootQueryNode = this.nodeStack.find(QueryNode.is)!;
+    const rootQueryNode = this.nodeStack.find(QueryNode.is) as OperationNode;
     const isSubQuery = rootQueryNode !== node;
 
     if (!isSubQuery && node.explain) {
@@ -393,7 +394,7 @@ export class DefaultQueryCompiler extends OperationNodeVisitor implements QueryC
   }
 
   protected override visitDeleteQuery(node: DeleteQueryNode): void {
-    const isSubQuery = this.nodeStack.find(QueryNode.is) !== node;
+    const isSubQuery = (this.nodeStack.find(QueryNode.is) as OperationNode) !== node;
 
     if (!isSubQuery && node.explain) {
       this.visitNode(node.explain);
@@ -792,7 +793,7 @@ export class DefaultQueryCompiler extends OperationNodeVisitor implements QueryC
   }
 
   protected override visitUpdateQuery(node: UpdateQueryNode): void {
-    const rootQueryNode = this.nodeStack.find(QueryNode.is)!;
+    const rootQueryNode = this.nodeStack.find(QueryNode.is) as OperationNode;
     const isSubQuery = rootQueryNode !== node;
 
     if (!isSubQuery && node.explain) {
@@ -1798,17 +1799,8 @@ export class DefaultQueryCompiler extends OperationNodeVisitor implements QueryC
   }
 
   protected addParameter(parameter: unknown): void {
-    // this.#parameters.push(this.normalizeParameter(parameter));
-    this.#parameters.push(parameter);
+    this.#parameters.push(isTemporalInstant(parameter) ? serializeTemporalInstant(parameter) : parameter);
   }
-
-  // protected normalizeParameter(parameter: unknown): unknown {
-  //   if (isTemporalInstant(parameter)) {
-  //     return parameter.toString();
-  //   }
-
-  //   return parameter;
-  // }
 
   protected appendImmediateValue(value: unknown): void {
     if (isString(value)) {
@@ -1820,7 +1812,7 @@ export class DefaultQueryCompiler extends OperationNodeVisitor implements QueryC
     } else if (isDate(value)) {
       this.appendImmediateValue(value.toISOString());
     } else if (isTemporalInstant(value)) {
-      this.appendImmediateValue(value.toString());
+      this.appendImmediateValue(serializeTemporalInstant(value));
     } else if (isTemporalPlainDateTime(value)) {
       this.appendImmediateValue(value.toString());
     } else if (isTemporalZonedDateTime(value)) {

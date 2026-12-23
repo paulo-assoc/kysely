@@ -23,7 +23,7 @@ import { parseSelectAll } from '../parser/select-parser.js';
 import { ExtractArrayItemTypeWithTable, IsNever, DateTime } from '../util/type-utils.js';
 import { AggregateFunctionBuilder } from './aggregate-function-builder.js';
 import { SelectQueryBuilderExpression } from '../query-builder/select-query-builder-expression.js';
-import { isNull, isString, isTemporalInstant } from '../util/object-utils.js';
+import { isNull, isString, isTemporalInstant, serializeTemporalInstant } from '../util/object-utils.js';
 import { parseTable } from '../parser/table-parser.js';
 import { Selectable } from '../util/column-type.js';
 import { sql } from '../raw-builder/sql.js';
@@ -1690,7 +1690,7 @@ export function createFunctionModule<DB, TB extends keyof DB>(): FunctionModule<
           isString(dateTime) // ie, an RE not a DateTime object
             ? parseReferenceExpression(dateTime)
             : isTemporalInstant(dateTime)
-              ? sql`${dateTime.toString()}`.toOperationNode()
+              ? sql`${serializeTemporalInstant(dateTime)}`.toOperationNode()
               : sql`${(dateTime as Date).toISOString()}`.toOperationNode(),
         ])
       );
@@ -1706,7 +1706,7 @@ export function createFunctionModule<DB, TB extends keyof DB>(): FunctionModule<
         isString(dateTime)
           ? parseReferenceExpression(dateTime)
           : isTemporalInstant(dateTime)
-            ? sql`${dateTime.toString()}`.toOperationNode()
+            ? sql`${serializeTemporalInstant(dateTime)}`.toOperationNode()
             : sql`${(dateTime as Date).toISOString()}`.toOperationNode(),
         sql`${dateTimePart}`.toOperationNode(),
       ];
@@ -1720,7 +1720,7 @@ export function createFunctionModule<DB, TB extends keyof DB>(): FunctionModule<
           typeof binStartDateTime === 'string'
             ? parseReferenceExpression(binStartDateTime)
             : isTemporalInstant(binStartDateTime)
-              ? sql`${binStartDateTime.toString()}`.toOperationNode()
+              ? sql`${serializeTemporalInstant(binStartDateTime)}`.toOperationNode()
               : sql`${(binStartDateTime as Date).toISOString()}`.toOperationNode()
         );
       }
@@ -1740,13 +1740,13 @@ export function createFunctionModule<DB, TB extends keyof DB>(): FunctionModule<
           typeof startDateTime === 'string' // ie, an RE not a DateTime object
             ? parseReferenceExpression(startDateTime)
             : isTemporalInstant(startDateTime)
-              ? sql`${startDateTime.toString()}`.toOperationNode()
+              ? sql`${serializeTemporalInstant(startDateTime)}`.toOperationNode()
               : sql`${(startDateTime as Date).toISOString()}`.toOperationNode(),
 
           typeof endDateTime === 'string' // ie, an RE not a DateTime object
             ? parseReferenceExpression(endDateTime)
             : isTemporalInstant(endDateTime)
-              ? sql`${endDateTime.toString()}`.toOperationNode()
+              ? sql`${serializeTemporalInstant(endDateTime)}`.toOperationNode()
               : sql`${(endDateTime as Date).toISOString()}`.toOperationNode(),
         ])
       );
@@ -1793,7 +1793,7 @@ export function createFunctionModule<DB, TB extends keyof DB>(): FunctionModule<
           isString(dateTime) // ie, an RE not a DateTime object
             ? parseReferenceExpression(dateTime)
             : isTemporalInstant(dateTime)
-              ? sql`${dateTime.toString()}`.toOperationNode()
+              ? sql`${serializeTemporalInstant(dateTime)}`.toOperationNode()
               : sql`${(dateTime as Date).toISOString()}`.toOperationNode(),
         ])
       );
@@ -1805,7 +1805,7 @@ export function createFunctionModule<DB, TB extends keyof DB>(): FunctionModule<
           isString(dateTime) // ie, an RE not a DateTime object
             ? parseReferenceExpression(dateTime)
             : isTemporalInstant(dateTime)
-              ? sql`${dateTime.toString()}`.toOperationNode()
+              ? sql`${serializeTemporalInstant(dateTime)}`.toOperationNode()
               : sql`${(dateTime as Date).toISOString()}`.toOperationNode(),
         ])
       );
@@ -1817,7 +1817,7 @@ export function createFunctionModule<DB, TB extends keyof DB>(): FunctionModule<
           isString(dateTime) // ie, an RE not a DateTime object
             ? parseReferenceExpression(dateTime)
             : isTemporalInstant(dateTime)
-              ? sql`${dateTime.toString()}`.toOperationNode()
+              ? sql`${serializeTemporalInstant(dateTime)}`.toOperationNode()
               : sql`${(dateTime as Date).toISOString()}`.toOperationNode(),
         ])
       );

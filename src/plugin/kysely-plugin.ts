@@ -1,4 +1,4 @@
-import { QueryResult } from '../driver/database-connection.js'
+import { FeedResult } from '../driver/database-connection.js'
 import { RootOperationNode } from '../query-compiler/query-compiler.js'
 import { QueryId } from '../util/query-id.js'
 import { UnknownRow } from '../util/type-utils.js'
@@ -16,7 +16,6 @@ export interface KyselyPlugin {
    * ```ts
    * import type {
    *   KyselyPlugin,
-   *   QueryResult,
    *   RootOperationNode,
    *   UnknownRow
    * } from 'kysely'
@@ -39,7 +38,7 @@ export interface KyselyPlugin {
    *     return args.node
    *   },
    *
-   *   async transformResult(args: PluginTransformResultArgs): Promise<QueryResult<UnknownRow>> {
+   *   async transformResult(args: PluginTransformResultArgs): Promise<FeedResult<UnknownRow>> {
    *     // ...
    *
    *     const something = data.get(args.queryId)
@@ -64,7 +63,7 @@ export interface KyselyPlugin {
    */
   transformResult(
     args: PluginTransformResultArgs,
-  ): Promise<QueryResult<UnknownRow>>
+  ): Promise<FeedResult<UnknownRow>>
 }
 
 export interface PluginTransformQueryArgs {
@@ -74,5 +73,5 @@ export interface PluginTransformQueryArgs {
 
 export interface PluginTransformResultArgs {
   readonly queryId: QueryId
-  readonly result: QueryResult<UnknownRow>
+  readonly result: FeedResult<UnknownRow>
 }

@@ -7,29 +7,21 @@ import {
 } from '../query-compiler/query-compiler.js'
 import { KyselyPlugin } from '../plugin/kysely-plugin.js'
 import { QueryExecutorBase } from './query-executor-base.js'
-import { DialectAdapter } from '../dialect/dialect-adapter.js'
 import { QueryId } from '../util/query-id.js'
 
 export class DefaultQueryExecutor extends QueryExecutorBase {
   #compiler: QueryCompiler
-  #adapter: DialectAdapter
   #connectionProvider: ConnectionProvider
 
   constructor(
     compiler: QueryCompiler,
-    adapter: DialectAdapter,
     connectionProvider: ConnectionProvider,
     plugins: KyselyPlugin[] = [],
   ) {
     super(plugins)
 
     this.#compiler = compiler
-    this.#adapter = adapter
     this.#connectionProvider = connectionProvider
-  }
-
-  get adapter(): DialectAdapter {
-    return this.#adapter
   }
 
   compileQuery(node: RootOperationNode, queryId: QueryId): CompiledQuery {
@@ -45,7 +37,6 @@ export class DefaultQueryExecutor extends QueryExecutorBase {
   withPlugins(plugins: ReadonlyArray<KyselyPlugin>): DefaultQueryExecutor {
     return new DefaultQueryExecutor(
       this.#compiler,
-      this.#adapter,
       this.#connectionProvider,
       [...this.plugins, ...plugins],
     )
@@ -54,7 +45,6 @@ export class DefaultQueryExecutor extends QueryExecutorBase {
   withPlugin(plugin: KyselyPlugin): DefaultQueryExecutor {
     return new DefaultQueryExecutor(
       this.#compiler,
-      this.#adapter,
       this.#connectionProvider,
       [...this.plugins, plugin],
     )
@@ -63,7 +53,6 @@ export class DefaultQueryExecutor extends QueryExecutorBase {
   withPluginAtFront(plugin: KyselyPlugin): DefaultQueryExecutor {
     return new DefaultQueryExecutor(
       this.#compiler,
-      this.#adapter,
       this.#connectionProvider,
       [plugin, ...this.plugins],
     )
@@ -74,7 +63,6 @@ export class DefaultQueryExecutor extends QueryExecutorBase {
   ): DefaultQueryExecutor {
     return new DefaultQueryExecutor(
       this.#compiler,
-      this.#adapter,
       connectionProvider,
       [...this.plugins],
     )
@@ -83,7 +71,6 @@ export class DefaultQueryExecutor extends QueryExecutorBase {
   withoutPlugins(): DefaultQueryExecutor {
     return new DefaultQueryExecutor(
       this.#compiler,
-      this.#adapter,
       this.#connectionProvider,
       [],
     )

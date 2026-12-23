@@ -1,6 +1,5 @@
 import { CompiledQuery } from '../query-compiler/compiled-query.js'
 import { KyselyPlugin } from '../plugin/kysely-plugin.js'
-import { DialectAdapter } from '../dialect/dialect-adapter.js'
 import { QueryExecutorBase } from './query-executor-base.js'
 
 /**
@@ -9,10 +8,6 @@ import { QueryExecutorBase } from './query-executor-base.js'
  * other needed things to actually execute queries.
  */
 export class NoopQueryExecutor extends QueryExecutorBase {
-  get adapter(): DialectAdapter {
-    throw new Error('this query cannot be compiled to SQL')
-  }
-
   compileQuery(): CompiledQuery {
     throw new Error('this query cannot be compiled to SQL')
   }

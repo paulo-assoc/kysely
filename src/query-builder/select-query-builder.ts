@@ -45,7 +45,6 @@ import { WhereInterface } from './where-interface.js';
 import { isNoResultErrorConstructor, NoResultError, NoResultErrorConstructor } from './no-result-error.js';
 import { HavingInterface } from './having-interface.js';
 import { IdentifierNode } from '../operation-node/identifier-node.js';
-import { Explainable, ExplainFormat } from '../util/explainable.js';
 import { SetOperandExpression, parseSetOperations } from '../parser/set-operation-parser.js';
 import { AliasedExpression, Expression } from '../expression/expression.js';
 import {
@@ -56,7 +55,6 @@ import {
 } from '../parser/binary-operation-parser.js';
 import { KyselyTypeError } from '../util/type-error.js';
 import { Selectable } from '../util/column-type.js';
-import { Streamable } from '../util/streamable.js';
 import { ExpressionOrFactory } from '../parser/expression-parser.js';
 import { ExpressionWrapper } from '../expression/expression-wrapper.js';
 import { SelectQueryBuilderExpression } from './select-query-builder-expression.js';
@@ -67,7 +65,7 @@ import { TopModifier } from '../operation-node/top-node.js';
 import { parseTop } from '../parser/top-parser.js';
 import { JoinType } from '../operation-node/join-node.js';
 import { OrderByInterface } from './order-by-interface.js';
-import { FeedOptions, FeedResponse } from '@azure/cosmos';
+import { FeedOptions } from '@azure/cosmos';
 import { FeedResult } from '../driver/database-connection.js';
 import { FunctionModule } from './function-module.js';
 
@@ -90,8 +88,6 @@ export interface SelectQueryBuilder<DB, TB extends keyof DB, O>
     OrderByInterface<DB, TB, O>,
     SelectQueryBuilderExpression<O>,
     Compilable<O> {
-  // Explainable,
-  // Streamable<O>
   where<RE extends ReferenceExpression<DB, TB>, VE extends OperandValueExpressionOrList<DB, TB, RE>>(
     lhs: RE,
     op: ComparisonOperatorExpression,
@@ -2079,7 +2075,7 @@ export interface SelectQueryBuilder<DB, TB extends keyof DB, O>
    */
   executeTakeFirstOrThrow(errorConstructor?: NoResultErrorConstructor | ((node: QueryNode) => Error)): Promise<Simplify<O>>;
 
-  // stream(chunkSize?: number): AsyncIterableIterator<O>
+  stream(chunkSize?: number): AsyncIterableIterator<O>;
 
   // explain<ER extends Record<string, any> = Record<string, any>>(
   //   format?: ExplainFormat,
@@ -2535,7 +2531,7 @@ class SelectQueryBuilderImpl<DB, TB extends keyof DB, O> implements SelectQueryB
   //   return result.rows
   // }
 
-  async execute(options?: FeedOptions): Promise<FeedResponse<O>> {
+  async execute(options?: FeedOptions): Promise<FeedResult<O>> {
     const compiledQuery = this.compile();
 
     const result = await this.#props.executor.executeQuery<O>(compiledQuery, this.#props.queryId, options);
@@ -2543,7 +2539,7 @@ class SelectQueryBuilderImpl<DB, TB extends keyof DB, O> implements SelectQueryB
     return result;
   }
 
-  async executeFeed(options?: FeedOptions): Promise<FeedResponse<O>> {
+  async executeFeed(options?: FeedOptions): Promise<FeedResult<O>> {
     const compiledQuery = this.compile();
 
     const result = await this.#props.executor.executeQueryFeed<O>(compiledQuery, this.#props.queryId, options);
@@ -2573,19 +2569,19 @@ class SelectQueryBuilderImpl<DB, TB extends keyof DB, O> implements SelectQueryB
     return result as O;
   }
 
-  // async *stream(chunkSize: number = 100): AsyncIterableIterator<O> {
-  //   const compiledQuery = this.compile()
+  async *stream(chunkSize: number = 100): AsyncIterableIterator<O> {
+    const compiledQuery = this.compile();
 
-  //   const stream = this.#props.executor.stream<O>(
-  //     compiledQuery,
-  //     chunkSize,
-  //     this.#props.queryId,
-  //   )
+    const stream = this.#props.executor.stream<O>(
+      compiledQuery,
+      chunkSize,
+      this.#props.queryId,
+    );
 
-  //   for await (const item of stream) {
-  //     yield* item.rows
-  //   }
-  // }
+    for await (const item of stream) {
+      yield* item.rows;
+    }
+  }
 
   // async explain<ER extends Record<string, any> = Record<string, any>>(
   //   format?: ExplainFormat,

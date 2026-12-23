@@ -4,7 +4,6 @@ import { CompiledQuery } from '../query-compiler/compiled-query.js'
 import { RootOperationNode } from '../query-compiler/query-compiler.js'
 import { KyselyPlugin } from '../plugin/kysely-plugin.js'
 import { QueryId } from '../util/query-id.js'
-import { DialectAdapter } from '../dialect/dialect-adapter.js'
 import { FeedOptions } from '@azure/cosmos'
 
 /**
@@ -14,11 +13,6 @@ import { FeedOptions } from '@azure/cosmos'
  * `QueryExecutor`.
  */
 export interface QueryExecutor extends ConnectionProvider {
-  /**
-   * Returns the adapter for the current dialect.
-   */
-  get adapter(): DialectAdapter
-
   /**
    * Returns all installed plugins.
    */
@@ -45,11 +39,6 @@ export interface QueryExecutor extends ConnectionProvider {
    * Executes a compiled query and runs the result through all plugins'
    * `transformResult` method.
    */
-  // executeQuery<R>(
-  //   compiledQuery: CompiledQuery<R>,
-  //   queryId: QueryId,
-  // ): Promise<QueryResult<R>>
-
   /**
    * Executes a cosmos compiled query and runs the result through all plugins'
    * `transformResult` method.
@@ -70,17 +59,8 @@ export interface QueryExecutor extends ConnectionProvider {
     options?: FeedOptions,
   ): Promise<FeedResult<R>>
 
-  /**
-   * Executes a compiled query and runs the result through all plugins'
-   * `transformResult` method. Results are streamed instead of loaded
-   * at once.
-   */
   stream<R>(
     compiledQuery: CompiledQuery<R>,
-    /**
-     * How many rows should be pulled from the database at once. Supported
-     * only by the postgres driver.
-     */
     chunkSize: number,
     queryId: QueryId,
   ): AsyncIterableIterator<QueryResult<R>>

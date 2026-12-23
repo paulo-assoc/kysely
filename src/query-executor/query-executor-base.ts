@@ -1,19 +1,15 @@
 import { ConnectionProvider } from '../driver/connection-provider.js'
-import {
-  DatabaseConnection,
-  FeedResult,
-  QueryResult,
-} from '../driver/database-connection.js'
+import { DatabaseConnection, FeedResult } from '../driver/database-connection.js'
 import { CompiledQuery } from '../query-compiler/compiled-query.js'
 import { RootOperationNode } from '../query-compiler/query-compiler.js'
 import { KyselyPlugin } from '../plugin/kysely-plugin.js'
 import { freeze } from '../util/object-utils.js'
 import { QueryId } from '../util/query-id.js'
-import { DialectAdapter } from '../dialect/dialect-adapter.js'
 import { QueryExecutor } from './query-executor.js'
-import { provideControlledConnection } from '../util/provide-controlled-connection.js'
-import { logOnce } from '../util/log-once.js'
 import { FeedOptions } from '@azure/cosmos'
+import { UnknownRow } from '../util/type-utils.js'
+import { provideControlledConnection } from '../util/provide-controlled-connection.js'
+import { QueryResult } from '../driver/database-connection.js'
 
 const NO_PLUGINS: ReadonlyArray<KyselyPlugin> = freeze([])
 
@@ -23,8 +19,6 @@ export abstract class QueryExecutorBase implements QueryExecutor {
   constructor(plugins: ReadonlyArray<KyselyPlugin> = NO_PLUGINS) {
     this.#plugins = plugins
   }
-
-  abstract get adapter(): DialectAdapter
 
   get plugins(): ReadonlyArray<KyselyPlugin> {
     return this.#plugins
@@ -62,17 +56,6 @@ export abstract class QueryExecutorBase implements QueryExecutor {
     consumer: (connection: DatabaseConnection) => Promise<T>,
   ): Promise<T>
 
-  // async executeQuery<R>(
-  //   compiledQuery: CompiledQuery,
-  //   queryId: QueryId,
-  // ): Promise<QueryResult<R>> {
-  //   return await this.provideConnection(async (connection) => {
-  //     const result = await connection.executeQuery(compiledQuery)
-
-  //     return await this.#transformResult(result, queryId)
-  //   })
-  // }
-
   async executeQuery<R>(
     compiledQuery: CompiledQuery,
     queryId: QueryId,
@@ -81,8 +64,7 @@ export abstract class QueryExecutorBase implements QueryExecutor {
     return await this.provideConnection(async (connection) => {
       const result = await connection.executeQuery<R>(compiledQuery, options)
 
-      return result
-      //return await this.#transformResult(result, queryId)
+      return this.#transformResult(result, queryId)
     })
   }
 
@@ -97,30 +79,23 @@ export abstract class QueryExecutorBase implements QueryExecutor {
         options,
       )
 
-      if ('numUpdatedOrDeletedRows' in result) {
-        logOnce(
-          'kysely:warning: outdated driver/plugin detected! `QueryResult.numUpdatedOrDeletedRows` has been replaced with `QueryResult.numAffectedRows`.',
-        )
-      }
-
-      return result
-      //return await this.#transformResult(result, queryId)
+      return this.#transformResult(result, queryId)
     })
   }
 
   async *stream<R>(
-    compiledQuery: CompiledQuery,
+    compiledQuery: CompiledQuery<R>,
     chunkSize: number,
-    queryId: QueryId,
+    _queryId: QueryId,
   ): AsyncIterableIterator<QueryResult<R>> {
     const { connection, release } = await provideControlledConnection(this)
 
     try {
-      for await (const result of connection.streamQuery(
+      for await (const result of connection.streamQuery<R>(
         compiledQuery,
         chunkSize,
       )) {
-        yield await this.#transformResult(result, queryId)
+        yield result
       }
     } finally {
       release()
@@ -136,12 +111,15 @@ export abstract class QueryExecutorBase implements QueryExecutor {
   abstract withPluginAtFront(plugin: KyselyPlugin): QueryExecutorBase
   abstract withoutPlugins(): QueryExecutorBase
 
-  async #transformResult<T>(
-    result: QueryResult<any>,
+  async #transformResult<R>(
+    result: FeedResult<R>,
     queryId: QueryId,
-  ): Promise<QueryResult<T>> {
+  ): Promise<FeedResult<R>> {
     for (const plugin of this.#plugins) {
-      result = await plugin.transformResult({ result, queryId })
+      result = (await plugin.transformResult({
+        result: result as FeedResult<UnknownRow>,
+        queryId,
+      })) as FeedResult<R>
     }
 
     return result

@@ -1,8 +1,4 @@
-import { InsertResult } from '../query-builder/insert-result.js';
-import { DeleteResult } from '../query-builder/delete-result.js';
-import { UpdateResult } from '../query-builder/update-result.js';
 import { KyselyTypeError } from './type-error.js';
-import { MergeResult } from '../query-builder/merge-result.js';
 import { Kysely } from '../kysely.js';
 import { sql } from '../raw-builder/sql.js';
 import { Point } from 'geojson';
@@ -417,25 +413,9 @@ export type AnyAliasedPropertyPath<DB, TB extends keyof DB> = `${AnyPropertyPath
  */
 export type ArrayItemType<T> = T extends ReadonlyArray<infer I> ? I : never;
 
-export type SimplifySingleResult<O> = O extends InsertResult
-  ? O
-  : O extends DeleteResult
-    ? O
-    : O extends UpdateResult
-      ? O
-      : O extends MergeResult
-        ? O
-        : Simplify<O> | undefined;
+export type SimplifySingleResult<O> = Simplify<O> | undefined;
 
-export type SimplifyResult<O> = O extends InsertResult
-  ? O
-  : O extends DeleteResult
-    ? O
-    : O extends UpdateResult
-      ? O
-      : O extends MergeResult
-        ? O
-        : Simplify<O>;
+export type SimplifyResult<O> = Simplify<O>;
 
 export type Simplify<T> = DrainOuterGeneric<{ [K in keyof T]: T[K] } & {}>;
 

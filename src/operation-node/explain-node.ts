@@ -1,4 +1,3 @@
-import { ExplainFormat } from '../util/explainable.js'
 import { freeze } from '../util/object-utils.js'
 import { OperationNode } from './operation-node.js'
 
@@ -7,6 +6,8 @@ export interface ExplainNode extends OperationNode {
   readonly format?: ExplainFormat
   readonly options?: OperationNode
 }
+
+type ExplainFormat = 'json' | 'tree' | 'yaml'
 
 /**
  * @internal

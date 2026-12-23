@@ -1,13 +1,12 @@
 import { CompiledQuery } from '../query-compiler/compiled-query.js'
-import { QueryCompiler } from '../query-compiler/query-compiler.js'
 import { Log } from '../util/log.js'
 import { performanceNow } from '../util/performance-now.js'
 import {
   DatabaseConnection,
   FeedResult,
-  QueryResult,
 } from './database-connection.js'
-import { Driver, TransactionSettings } from './driver.js'
+import { Driver } from './driver.js'
+import { FeedOptions } from '@azure/cosmos'
 
 /**
  * A small wrapper around {@link Driver} that makes sure the driver is
@@ -75,69 +74,6 @@ export class RuntimeDriver implements Driver {
     await this.#driver.releaseConnection(connection)
   }
 
-  beginTransaction(
-    connection: DatabaseConnection,
-    settings: TransactionSettings,
-  ): Promise<void> {
-    return this.#driver.beginTransaction(connection, settings)
-  }
-
-  commitTransaction(connection: DatabaseConnection): Promise<void> {
-    return this.#driver.commitTransaction(connection)
-  }
-
-  rollbackTransaction(connection: DatabaseConnection): Promise<void> {
-    return this.#driver.rollbackTransaction(connection)
-  }
-
-  savepoint(
-    connection: DatabaseConnection,
-    savepointName: string,
-    compileQuery: QueryCompiler['compileQuery'],
-  ): Promise<void> {
-    if (this.#driver.savepoint) {
-      return this.#driver.savepoint(connection, savepointName, compileQuery)
-    }
-
-    throw new Error('The `savepoint` method is not supported by this driver')
-  }
-
-  rollbackToSavepoint(
-    connection: DatabaseConnection,
-    savepointName: string,
-    compileQuery: QueryCompiler['compileQuery'],
-  ): Promise<void> {
-    if (this.#driver.rollbackToSavepoint) {
-      return this.#driver.rollbackToSavepoint(
-        connection,
-        savepointName,
-        compileQuery,
-      )
-    }
-
-    throw new Error(
-      'The `rollbackToSavepoint` method is not supported by this driver',
-    )
-  }
-
-  releaseSavepoint(
-    connection: DatabaseConnection,
-    savepointName: string,
-    compileQuery: QueryCompiler['compileQuery'],
-  ): Promise<void> {
-    if (this.#driver.releaseSavepoint) {
-      return this.#driver.releaseSavepoint(
-        connection,
-        savepointName,
-        compileQuery,
-      )
-    }
-
-    throw new Error(
-      'The `releaseSavepoint` method is not supported by this driver',
-    )
-  }
-
   async destroy(): Promise<void> {
     if (!this.#initPromise) {
       return
@@ -166,17 +102,22 @@ export class RuntimeDriver implements Driver {
   // the best option in this case.
   #addLogging(connection: DatabaseConnection): void {
     const executeQuery = connection.executeQuery
-    const streamQuery = connection.streamQuery
+    const executeQueryFeed = connection.executeQueryFeed
     const dis = this
 
-    connection.executeQuery = async (
-      compiledQuery,
-    ): Promise<FeedResult<any>> => {
+    connection.executeQuery = async <R>(
+      compiledQuery: CompiledQuery,
+      options?: FeedOptions,
+    ): Promise<FeedResult<R>> => {
       let caughtError: unknown
       const startTime = performanceNow()
 
       try {
-        return await executeQuery.call(connection, compiledQuery)
+        return await executeQuery.call(
+          connection,
+          compiledQuery,
+          options,
+        ) as FeedResult<R>
       } catch (error) {
         caughtError = error
         await dis.#logError(error, compiledQuery, startTime)
@@ -188,28 +129,26 @@ export class RuntimeDriver implements Driver {
       }
     }
 
-    connection.streamQuery = async function* (
-      compiledQuery,
-      chunkSize,
-    ): AsyncIterableIterator<QueryResult<any>> {
+    connection.executeQueryFeed = async <R>(
+      compiledQuery: CompiledQuery,
+      options?: FeedOptions,
+    ): Promise<FeedResult<R>> => {
       let caughtError: unknown
       const startTime = performanceNow()
 
       try {
-        for await (const result of streamQuery.call(
+        return await executeQueryFeed.call(
           connection,
           compiledQuery,
-          chunkSize,
-        )) {
-          yield result
-        }
+          options,
+        ) as FeedResult<R>
       } catch (error) {
         caughtError = error
         await dis.#logError(error, compiledQuery, startTime)
         throw error
       } finally {
         if (!caughtError) {
-          await dis.#logQuery(compiledQuery, startTime, true)
+          await dis.#logQuery(compiledQuery, startTime)
         }
       }
     }
@@ -231,11 +170,9 @@ export class RuntimeDriver implements Driver {
   async #logQuery(
     compiledQuery: CompiledQuery,
     startTime: number,
-    isStream = false,
   ): Promise<void> {
     await this.#log.query(() => ({
       level: 'query',
-      isStream,
       query: compiledQuery,
       queryDurationMillis: this.#calculateDurationMillis(startTime),
     }))

@@ -1,7 +1,6 @@
 import { SelectQueryBuilder, createSelectQueryBuilder } from '../query-builder/select-query-builder.js';
 import { SelectQueryNode } from '../operation-node/select-query-node.js';
 import { parseTableExpressionOrList, TableExpressionOrList, parseTable } from '../parser/table-parser.js';
-import { WithSchemaPlugin } from '../plugin/with-schema/with-schema-plugin.js';
 import { createQueryId } from '../util/query-id.js';
 import { createFunctionModule, FunctionModule } from '../query-builder/function-module.js';
 import {
@@ -1027,12 +1026,6 @@ export interface ExpressionBuilder<DB, TB extends keyof DB> {
    */
   cast<T, RE extends ReferenceExpression<DB, TB> = ReferenceExpression<DB, TB>>(expr: RE, dataType: DataTypeExpression): ExpressionWrapper<DB, TB, T>;
 
-  /**
-   * See {@link QueryCreator.withSchema}
-   *
-   * @deprecated Will be removed in kysely 0.25.0.
-   */
-  withSchema(schema: string): ExpressionBuilder<DB, TB>;
 }
 
 export function createExpressionBuilder<DB, TB extends keyof DB>(executor: QueryExecutor = NOOP_QUERY_EXECUTOR): ExpressionBuilder<DB, TB> {
@@ -1174,10 +1167,6 @@ export function createExpressionBuilder<DB, TB extends keyof DB>(executor: Query
 
     cast<T, RE extends ReferenceExpression<DB, TB>>(expr: RE, dataType: DataTypeExpression) {
       return new ExpressionWrapper<DB, TB, T>(CastNode.create(parseReferenceExpression(expr), parseDataTypeExpression(dataType)));
-    },
-
-    withSchema(schema: string): ExpressionBuilder<DB, TB> {
-      return createExpressionBuilder(executor.withPluginAtFront(new WithSchemaPlugin(schema)));
     },
   });
 

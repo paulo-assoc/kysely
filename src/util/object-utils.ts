@@ -45,6 +45,10 @@ export function isTemporalInstant(obj: unknown): obj is Temporal.Instant {
   return temporal !== undefined && obj instanceof temporal.Instant;
 }
 
+export function serializeTemporalInstant(value: Temporal.Instant): string {
+  return value.toString({ fractionalSecondDigits: 7 });
+}
+
 export function isTemporalPlainDateTime(obj: unknown): obj is Temporal.PlainDateTime {
   const temporal = (globalThis as typeof globalThis & { Temporal?: TemporalNamespace }).Temporal;
   return temporal !== undefined && obj instanceof temporal.PlainDateTime;
