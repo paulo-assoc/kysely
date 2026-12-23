@@ -18,7 +18,8 @@ function checkExports(dir) {
 
   forEachFile(dir, (filePath) => {
     if (filePath.endsWith('.ts')) {
-      const expectedExportPath = filePath.replace(
+      const normalizedFilePath = filePath.split(path.sep).join('/')
+      const expectedExportPath = normalizedFilePath.replace(
         /^.+\/src\/(.+)\.ts$/,
         "'./$1.js'",
       )

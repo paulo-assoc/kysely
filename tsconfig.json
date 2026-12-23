@@ -2,7 +2,9 @@
   "extends": "./tsconfig-base.json",
   "include": ["src/**/*"],
   "compilerOptions": {
-    "module": "ESNext",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "rootDir": "src",
     "outDir": "dist/esm"
   }
 }

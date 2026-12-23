@@ -44,7 +44,7 @@ function isLocalImport(row) {
 }
 
 function isDotJsImport(row) {
-  return /.js['"][\n\t\s]*$/.test(row)
+  return /\.js['"]\s*;?\s*$/.test(row)
 }
 
 checkDir(path.join(__dirname, '..', 'src'))

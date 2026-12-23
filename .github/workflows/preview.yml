@@ -10,7 +10,6 @@ on:
       - 'assets/**'
       - 'docs/**'
       - 'example/**'
-      - 'site/**'
       - 'test/**'
       - '.npmignore'
       - '.prettierignore'

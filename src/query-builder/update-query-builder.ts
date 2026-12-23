@@ -558,7 +558,6 @@ export class UpdateQueryBuilder<DB, UT extends keyof DB, TB extends keyof DB, O>
    *
    * ### Examples
    *
-   * <!-- siteExample("update", "Single row", 10) -->
    *
    * Update a row in `person` table:
    *
@@ -579,7 +578,6 @@ export class UpdateQueryBuilder<DB, UT extends keyof DB, TB extends keyof DB, O>
    * update "person" set "first_name" = $1, "last_name" = $2 where "id" = $3
    * ```
    *
-   * <!-- siteExample("update", "Complex values", 20) -->
    *
    * As always, you can provide a callback to the `set` method to get access
    * to an expression builder:
@@ -679,7 +677,6 @@ export class UpdateQueryBuilder<DB, UT extends keyof DB, TB extends keyof DB, O>
    * where "id" = $5
    * ```
    *
-   * <!-- siteExample("update", "MySQL joins", 30) -->
    *
    * MySQL allows you to join tables directly to the "main" table and update
    * rows of all joined tables. This is possible by passing all tables to the

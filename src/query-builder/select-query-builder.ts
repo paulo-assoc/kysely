@@ -152,7 +152,6 @@ export interface SelectQueryBuilder<DB, TB extends keyof DB, O>
    *
    * ### Examples
    *
-   * <!-- siteExample("select", "A single column", 10) -->
    *
    * Select a single column:
    *
@@ -170,7 +169,6 @@ export interface SelectQueryBuilder<DB, TB extends keyof DB, O>
    * select "id" from "person" where "first_name" = $1
    * ```
    *
-   * <!-- siteExample("select", "Column with a table", 20) -->
    *
    * Select a single column and specify a table:
    *
@@ -187,7 +185,6 @@ export interface SelectQueryBuilder<DB, TB extends keyof DB, O>
    * select "person"."id" from "person", "pet"
    * ```
    *
-   * <!-- siteExample("select", "Multiple columns", 30) -->
    *
    * Select multiple columns:
    *
@@ -204,7 +201,6 @@ export interface SelectQueryBuilder<DB, TB extends keyof DB, O>
    * select "person"."id", "first_name" from "person"
    * ```
    *
-   * <!-- siteExample("select", "Aliases", 40) -->
    *
    * You can give an alias for selections and tables by appending `as the_alias` to the name:
    *
@@ -227,7 +223,6 @@ export interface SelectQueryBuilder<DB, TB extends keyof DB, O>
    * from "person" as "p"
    * ```
    *
-   * <!-- siteExample("select", "Complex selections", 50) -->
    *
    * You can select arbitrary expression including subqueries and raw sql snippets.
    * When you do that, you need to give a name for the selections using the `as` method:
@@ -285,7 +280,6 @@ export interface SelectQueryBuilder<DB, TB extends keyof DB, O>
    * In case you use the {@link sql} tag you need to specify the type of the expression
    * (in this example `string`).
    *
-   *  <!-- siteExample("select", "Not null", 51) -->
    *
    * Sometimes you can be sure something's not null, but Kysely isn't able to infer
    * it. For example calling `where('last_name', 'is not', null)` doesn't make
@@ -378,7 +372,6 @@ export interface SelectQueryBuilder<DB, TB extends keyof DB, O>
    *
    * ### Examples
    *
-   * <!-- siteExample("select", "Distinct on", 80) -->
    *
    * ```ts
    * const persons = await db.selectFrom('person')
@@ -461,7 +454,6 @@ export interface SelectQueryBuilder<DB, TB extends keyof DB, O>
    *
    * ### Examples
    *
-   * <!-- siteExample("select", "Distinct", 70) -->
    *
    * ```ts
    * const persons = await db.selectFrom('person')
@@ -513,7 +505,6 @@ export interface SelectQueryBuilder<DB, TB extends keyof DB, O>
    *
    * ### Examples
    *
-   * <!-- siteExample("select", "All columns", 90) -->
    *
    * The `selectAll` method generates `SELECT *`:
    *
@@ -530,7 +521,6 @@ export interface SelectQueryBuilder<DB, TB extends keyof DB, O>
    * select * from "person"
    * ```
    *
-   * <!-- siteExample("select", "All columns of a table", 100) -->
    *
    * Select all columns of a table:
    *
@@ -573,7 +563,6 @@ export interface SelectQueryBuilder<DB, TB extends keyof DB, O>
    *
    * ### Examples
    *
-   * <!-- siteExample("join", "Simple inner join", 10) -->
    *
    * Simple `inner join`s can be done by providing a table name and two columns to join:
    *
@@ -596,7 +585,6 @@ export interface SelectQueryBuilder<DB, TB extends keyof DB, O>
    * on "pet"."owner_id" = "person"."id"
    * ```
    *
-   * <!-- siteExample("join", "Aliased inner join", 20) -->
    *
    * You can give an alias for the joined table like this:
    *
@@ -618,7 +606,6 @@ export interface SelectQueryBuilder<DB, TB extends keyof DB, O>
    * where "p".name" = $1
    * ```
    *
-   * <!-- siteExample("join", "Complex join", 30) -->
    *
    * You can provide a function as the second argument to get a join
    * builder for creating more complex joins. The join builder has a
@@ -660,7 +647,6 @@ export interface SelectQueryBuilder<DB, TB extends keyof DB, O>
    * )
    * ```
    *
-   * <!-- siteExample("join", "Subquery join", 40) -->
    *
    * You can join a subquery by providing two callbacks:
    *
@@ -1761,8 +1747,6 @@ export interface SelectQueryBuilder<DB, TB extends keyof DB, O>
    * This method is mainly useful with optional selects. Any `select` or `selectAll`
    * method called inside the callback add optional fields to the result type. This is
    * because we can't know if those selections were actually made before running the code.
-   *
-   * Also see [this recipe](https://github.com/kysely-org/kysely/blob/master/site/docs/recipes/0005-conditional-selects.md)
    *
    * ### Examples
    *

@@ -9,7 +9,6 @@ import { Point } from 'geojson';
 import { SelectExpression } from '../parser/select-parser.js';
 import { AliasedExpressionOrFactory } from '../parser/expression-parser.js';
 import { StringReference } from '../parser/reference-parser.js';
-import { Temporal } from 'temporal-polyfill';
 
 /**
  * Given a database type and a union of table names in that db, returns

@@ -3,6 +3,7 @@
   "include": ["./**/*"],
   "compilerOptions": {
     "exactOptionalPropertyTypes": true,
-    "module": "CommonJS"
+    "module": "ESNext",
+    "moduleResolution": "Bundler"
   }
 }

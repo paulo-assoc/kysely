@@ -23,15 +23,12 @@ import { parseSelectAll } from '../parser/select-parser.js';
 import { ExtractArrayItemTypeWithTable, IsNever, DateTime } from '../util/type-utils.js';
 import { AggregateFunctionBuilder } from './aggregate-function-builder.js';
 import { SelectQueryBuilderExpression } from '../query-builder/select-query-builder-expression.js';
-import { isNull, isString } from '../util/object-utils.js';
+import { isNull, isString, isTemporalInstant } from '../util/object-utils.js';
 import { parseTable } from '../parser/table-parser.js';
 import { Selectable } from '../util/column-type.js';
 import { sql } from '../raw-builder/sql.js';
 import type { GeoJsonObject, MultiPolygon, Polygon } from 'geojson';
 import { StringReference, ArrayReference, MatchingObjectReference } from '../index.js';
-
-//TODO: Once Temporal is supported in node.js, remove import of the temporal-polyfill.
-import { Temporal } from 'temporal-polyfill';
 
 /**
  * Helpers for type safe SQL function calls.
@@ -41,7 +38,6 @@ import { Temporal } from 'temporal-polyfill';
  *
  * ### Examples
  *
- * <!-- siteExample("select", "Function calls", 60) -->
  *
  * This example shows how to create function calls. These examples also work in any
  * other place (`where` calls, updates, inserts etc.). The only difference is that you
@@ -1693,8 +1689,8 @@ export function createFunctionModule<DB, TB extends keyof DB>(): FunctionModule<
 
           isString(dateTime) // ie, an RE not a DateTime object
             ? parseReferenceExpression(dateTime)
-            : dateTime instanceof Temporal.Instant
-              ? sql`${(dateTime as Temporal.Instant).toString()}`.toOperationNode()
+            : isTemporalInstant(dateTime)
+              ? sql`${dateTime.toString()}`.toOperationNode()
               : sql`${(dateTime as Date).toISOString()}`.toOperationNode(),
         ])
       );
@@ -1709,8 +1705,8 @@ export function createFunctionModule<DB, TB extends keyof DB>(): FunctionModule<
       const args = [
         isString(dateTime)
           ? parseReferenceExpression(dateTime)
-          : dateTime instanceof Temporal.Instant
-            ? sql`${(dateTime as Temporal.Instant).toString()}`.toOperationNode()
+          : isTemporalInstant(dateTime)
+            ? sql`${dateTime.toString()}`.toOperationNode()
             : sql`${(dateTime as Date).toISOString()}`.toOperationNode(),
         sql`${dateTimePart}`.toOperationNode(),
       ];
@@ -1719,12 +1715,12 @@ export function createFunctionModule<DB, TB extends keyof DB>(): FunctionModule<
         args.push(sql`${binSize}`.toOperationNode());
       }
 
-      if (binStartDateTime !== undefined) {
+      if (binStartDateTime !== undefined && binStartDateTime !== null) {
         args.push(
           typeof binStartDateTime === 'string'
             ? parseReferenceExpression(binStartDateTime)
-            : binStartDateTime instanceof Temporal.Instant
-              ? sql`${(binStartDateTime as Temporal.Instant).toString()}`.toOperationNode()
+            : isTemporalInstant(binStartDateTime)
+              ? sql`${binStartDateTime.toString()}`.toOperationNode()
               : sql`${(binStartDateTime as Date).toISOString()}`.toOperationNode()
         );
       }
@@ -1743,14 +1739,14 @@ export function createFunctionModule<DB, TB extends keyof DB>(): FunctionModule<
 
           typeof startDateTime === 'string' // ie, an RE not a DateTime object
             ? parseReferenceExpression(startDateTime)
-            : startDateTime instanceof Temporal.Instant
-              ? sql`${(startDateTime as Temporal.Instant).toString()}`.toOperationNode()
+            : isTemporalInstant(startDateTime)
+              ? sql`${startDateTime.toString()}`.toOperationNode()
               : sql`${(startDateTime as Date).toISOString()}`.toOperationNode(),
 
           typeof endDateTime === 'string' // ie, an RE not a DateTime object
             ? parseReferenceExpression(endDateTime)
-            : endDateTime instanceof Temporal.Instant
-              ? sql`${(endDateTime as Temporal.Instant).toString()}`.toOperationNode()
+            : isTemporalInstant(endDateTime)
+              ? sql`${endDateTime.toString()}`.toOperationNode()
               : sql`${(endDateTime as Date).toISOString()}`.toOperationNode(),
         ])
       );
@@ -1796,8 +1792,8 @@ export function createFunctionModule<DB, TB extends keyof DB>(): FunctionModule<
 
           isString(dateTime) // ie, an RE not a DateTime object
             ? parseReferenceExpression(dateTime)
-            : dateTime instanceof Temporal.Instant
-              ? sql`${(dateTime as Temporal.Instant).toString()}`.toOperationNode()
+            : isTemporalInstant(dateTime)
+              ? sql`${dateTime.toString()}`.toOperationNode()
               : sql`${(dateTime as Date).toISOString()}`.toOperationNode(),
         ])
       );
@@ -1808,8 +1804,8 @@ export function createFunctionModule<DB, TB extends keyof DB>(): FunctionModule<
         FunctionNode.create('DateTimeToTicks', [
           isString(dateTime) // ie, an RE not a DateTime object
             ? parseReferenceExpression(dateTime)
-            : dateTime instanceof Temporal.Instant
-              ? sql`${(dateTime as Temporal.Instant).toString()}`.toOperationNode()
+            : isTemporalInstant(dateTime)
+              ? sql`${dateTime.toString()}`.toOperationNode()
               : sql`${(dateTime as Date).toISOString()}`.toOperationNode(),
         ])
       );
@@ -1820,8 +1816,8 @@ export function createFunctionModule<DB, TB extends keyof DB>(): FunctionModule<
         FunctionNode.create('DateTimeToTimestamp', [
           isString(dateTime) // ie, an RE not a DateTime object
             ? parseReferenceExpression(dateTime)
-            : dateTime instanceof Temporal.Instant
-              ? sql`${(dateTime as Temporal.Instant).toString()}`.toOperationNode()
+            : isTemporalInstant(dateTime)
+              ? sql`${dateTime.toString()}`.toOperationNode()
               : sql`${(dateTime as Date).toISOString()}`.toOperationNode(),
         ])
       );

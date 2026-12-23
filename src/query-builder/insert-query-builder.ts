@@ -105,7 +105,6 @@ export class InsertQueryBuilder<DB, TB extends keyof DB, O>
    *
    * ### Examples
    *
-   * <!-- siteExample("insert", "Single row", 10) -->
    *
    * Insert a single row:
    *
@@ -133,7 +132,6 @@ export class InsertQueryBuilder<DB, TB extends keyof DB, O>
    * insert into `person` (`first_name`, `last_name`, `age`) values (?, ?, ?)
    * ```
    *
-   * <!-- siteExample("insert", "Multiple rows", 20) -->
    *
    * On dialects that support it (for example PostgreSQL) you can insert multiple
    * rows by providing an array. Note that the return value is once again very
@@ -161,7 +159,6 @@ export class InsertQueryBuilder<DB, TB extends keyof DB, O>
    * insert into "person" ("first_name", "last_name", "age") values (($1, $2, $3), ($4, $5, $6))
    * ```
    *
-   * <!-- siteExample("insert", "Returning data", 30) -->
    *
    * On supported dialects like PostgreSQL you need to chain `returning` to the query to get
    * the inserted row's columns (or any other expression) as the return value. `returning`
@@ -186,7 +183,6 @@ export class InsertQueryBuilder<DB, TB extends keyof DB, O>
    * insert into "person" ("first_name", "last_name", "age") values ($1, $2, $3) returning "id", "first_name" as "name"
    * ```
    *
-   * <!-- siteExample("insert", "Complex values", 40) -->
    *
    * In addition to primitives, the values can also be arbitrary expressions.
    * You can build the expressions by using a callback and calling the methods
@@ -311,7 +307,6 @@ export class InsertQueryBuilder<DB, TB extends keyof DB, O>
    *
    * ### Examples
    *
-   * <!-- siteExample("insert", "Insert subquery", 50) -->
    *
    * You can create an `INSERT INTO SELECT FROM` query using the `expression` method.
    * This API doesn't follow our WYSIWYG principles and might be a bit difficult to

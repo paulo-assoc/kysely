@@ -1,2 +1,1 @@
-export * from '../../'
-export * from '../../helpers/postgres'
+export * from '../../';

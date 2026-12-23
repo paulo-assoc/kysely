@@ -9,40 +9,34 @@
   "engines": {
     "node": ">=18.0.0"
   },
-  "main": "dist/cjs/index.js",
+  "main": "dist/esm/index.js",
   "module": "dist/esm/index.js",
-  "typesVersions": {
-    "<4.6": {
-      "*": [
-        "outdated-typescript.d.ts"
-      ]
-    }
-  },
+  "types": "dist/esm/index.d.ts",
   "exports": {
     ".": {
+      "types": "./dist/esm/index.d.ts",
       "import": "./dist/esm/index.js",
-      "require": "./dist/cjs/index.js",
-      "default": "./dist/cjs/index.js"
+      "default": "./dist/esm/index.js"
     },
     "./helpers/postgres": {
+      "types": "./dist/esm/helpers/postgres.d.ts",
       "import": "./dist/esm/helpers/postgres.js",
-      "require": "./dist/cjs/helpers/postgres.js",
-      "default": "./dist/cjs/helpers/postgres.js"
+      "default": "./dist/esm/helpers/postgres.js"
     },
     "./helpers/mysql": {
+      "types": "./dist/esm/helpers/mysql.d.ts",
       "import": "./dist/esm/helpers/mysql.js",
-      "require": "./dist/cjs/helpers/mysql.js",
-      "default": "./dist/cjs/helpers/mysql.js"
+      "default": "./dist/esm/helpers/mysql.js"
     },
     "./helpers/mssql": {
+      "types": "./dist/esm/helpers/mssql.d.ts",
       "import": "./dist/esm/helpers/mssql.js",
-      "require": "./dist/cjs/helpers/mssql.js",
-      "default": "./dist/cjs/helpers/mssql.js"
+      "default": "./dist/esm/helpers/mssql.js"
     },
     "./helpers/sqlite": {
+      "types": "./dist/esm/helpers/sqlite.d.ts",
       "import": "./dist/esm/helpers/sqlite.js",
-      "require": "./dist/cjs/helpers/sqlite.js",
-      "default": "./dist/cjs/helpers/sqlite.js"
+      "default": "./dist/esm/helpers/sqlite.js"
     }
   },
   "scripts": {
@@ -60,18 +54,14 @@
     "test:typings": "tsd test/typings",
     "test:esmimports": "node scripts/check-esm-imports.js",
     "test:esbuild": "esbuild --bundle --platform=node --external:pg-native dist/esm/index.js --outfile=/dev/null",
-    "test:exports": "attw --pack . && node scripts/check-exports.js",
+    "test:exports": "attw --pack . --profile esm-only && node scripts/check-exports.js",
     "test:jsdocs": "deno check --doc-only --no-lock --unstable-sloppy-imports --config=\"deno.check.json\" ./src",
-    "test:outdatedts": "npm run build && cd test/outdated-ts && npm ci && npm test",
     "prettier": "prettier --write 'src/**/*.ts' 'test/**/*.ts'",
-    "build": "npm run clean && (npm run build:esm & npm run build:cjs) && npm run script:module-fixup && npm run script:copy-interface-doc",
+    "build": "npm run clean && npm run build:esm && npm run script:module-fixup && npm run script:copy-interface-doc",
     "build:esm": "tsc -p tsconfig.json && npm run script:add-deno-type-references",
-    "build:cjs": "tsc -p tsconfig-cjs.json",
     "script:module-fixup": "node scripts/module-fixup.js",
     "script:copy-interface-doc": "node scripts/copy-interface-documentation.js",
     "script:add-deno-type-references": "node scripts/add-deno-type-references.js",
-    "script:align-site-version": "node scripts/align-site-version.js",
-    "script:generate-site-examples": "node scripts/generate-site-examples.js",
     "prepublishOnly": "npm run build",
     "release:preview": "pkg-pr-new publish --template './example'"
   },
@@ -82,7 +72,6 @@
     "Igal Klebanov <igalklebanov@gmail.com>"
   ],
   "dependencies": {
-    "temporal-polyfill": "^0.3.2",
     "@azure/cosmos": "^4.3.0",
     "@types/geojson": "^7946.0.16"
   },
@@ -94,12 +83,13 @@
     "@types/chai-as-promised": "^7.1.8",
     "@types/chai-subset": "^1.3.5",
     "@types/mocha": "^10.0.7",
-    "@types/node": "^22.5.0",
+    "@types/node": "26.6.12",
     "@types/pg": "^8.11.6",
     "@types/pg-cursor": "^2.7.2",
     "@types/semver": "^7.5.8",
     "@types/sinon": "^17.0.2",
     "@types/tedious": "^4.0.9",
+    "@typescript/native": "npm:typescript@7.1.2",
     "better-sqlite3": "^11.2.1",
     "chai": "^4.5.0",
     "chai-as-promised": "^7.1.2",
@@ -121,6 +111,6 @@
     "tedious": "^19.0.0",
     "tsd": "^0.31.1",
     "tsx": "^4.19.1",
-    "typescript": "^5.6.3"
+    "typescript": "npm:@typescript/typescript6@6.0.2"
   }
 }

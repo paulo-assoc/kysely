@@ -357,7 +357,6 @@ export class QueryCreator<DB> {
    *
    * ### Examples
    *
-   * <!-- siteExample("delete", "Single row", 10) -->
    *
    * Delete a single row:
    *
@@ -455,7 +454,6 @@ export class QueryCreator<DB> {
    *
    * ### Examples
    *
-   * <!-- siteExample("merge", "Source row existence", 10) -->
    *
    * Update a target column based on the existence of a source row:
    *
@@ -484,7 +482,6 @@ export class QueryCreator<DB> {
    * then update set "has_pets" = $4
    * ```
    *
-   * <!-- siteExample("merge", "Temporary changes table", 20) -->
    *
    * Merge new entries from a temporary changes table:
    *
@@ -546,7 +543,6 @@ export class QueryCreator<DB> {
    *
    * ### Examples
    *
-   * <!-- siteExample("cte", "Simple selects", 10) -->
    *
    * Common table expressions (CTE) are a great way to modularize complex queries.
    * Essentially they allow you to run multiple separate queries within a
@@ -581,7 +577,6 @@ export class QueryCreator<DB> {
    *   .execute()
    * ```
    *
-   * <!-- siteExample("cte", "Inserts, updates and deletions", 20) -->
    *
    * Some databases like postgres also allow you to run other queries than selects
    * in CTEs. On these databases CTEs are extremely powerful:
@@ -719,10 +714,6 @@ export class QueryCreator<DB> {
    *
    * This only affects the query created through the builder returned from
    * this method and doesn't modify the `db` instance.
-   *
-   * See [this recipe](https://github.com/kysely-org/kysely/blob/master/site/docs/recipes/0007-schemas.md)
-   * for a more detailed explanation.
-   *
    * ### Examples
    *
    * ```

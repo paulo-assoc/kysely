@@ -248,7 +248,6 @@ export class Kysely<DB>
    *
    * ### Examples
    *
-   * <!-- siteExample("transactions", "Simple transaction", 10) -->
    *
    * This example inserts two rows in a transaction. If an exception is thrown inside
    * the callback passed to the `execute` method,
@@ -317,7 +316,6 @@ export class Kysely<DB>
    *
    * ### Examples
    *
-   * <!-- siteExample("transactions", "Controlled transaction", 11) -->
    *
    * A controlled transaction allows you to commit and rollback manually, execute
    * savepoint commands, and queries in general.
@@ -356,7 +354,6 @@ export class Kysely<DB>
    * }
    * ```
    *
-   * <!-- siteExample("transactions", "Controlled transaction /w savepoints", 12) -->
    *
    * A controlled transaction allows you to commit and rollback manually, execute
    * savepoint commands, and queries in general.
@@ -536,8 +533,6 @@ export class Kysely<DB>
 
   /**
    * Executes a given compiled query or query builder.
-   *
-   * See {@link https://github.com/kysely-org/kysely/blob/master/site/docs/recipes/0004-splitting-query-building-and-execution.md#execute-compiled-queries splitting build, compile and execute code recipe} for more information.
    */
   // executeQuery<R>(
   //   query: CompiledQuery<R> | Compilable<R>,

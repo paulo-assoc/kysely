@@ -27,7 +27,7 @@ const JSDOC_START_REGEX = /^\s+\/\*\*/
 const JSDOC_END_REGEX = /^\s+\*\//
 
 function main() {
-  for (const distSubDir of ['cjs', 'esm']) {
+  for (const distSubDir of ['esm']) {
     const subDirPath = path.join(DIST_PATH, distSubDir)
     const files = []
 

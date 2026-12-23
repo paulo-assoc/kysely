@@ -8,7 +8,6 @@ import { Simplify } from '../util/type-utils.js'
  *
  * ### Examples
  *
- * <!-- siteExample("select", "Nested array", 110) -->
  *
  * While kysely is not an ORM and it doesn't have the concept of relations, we do provide
  * helpers for fetching nested objects and arrays in a single query. In this example we
@@ -65,7 +64,6 @@ export function jsonArrayFrom<O>(
  *
  * ### Examples
  *
- * <!-- siteExample("select", "Nested object", 120) -->
  *
  * While kysely is not an ORM and it doesn't have the concept of relations, we do provide
  * helpers for fetching nested objects and arrays in a single query. In this example we

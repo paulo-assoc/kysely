@@ -4,7 +4,6 @@ docs
 example
 node_modules
 scripts
-site
 src
 test
 .gitignore
@@ -14,6 +13,5 @@ docker-compose.yml
 docs-theme.css
 package-lock.json
 tsconfig-base.json
-tsconfig-cjs.json
 tsconfig.json
 CONTRIBUTING.md

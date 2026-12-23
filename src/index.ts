@@ -200,6 +200,7 @@ export * from './operation-node/schemable-identifier-node.js';
 export * from './operation-node/select-all-node.js';
 export * from './operation-node/select-modifier-node.js';
 export * from './operation-node/select-query-node.js';
+export * from './operation-node/select-value-node.js';
 export * from './operation-node/selection-node.js';
 export * from './operation-node/set-operation-node.js';
 export * from './operation-node/simple-reference-expression-node.js';

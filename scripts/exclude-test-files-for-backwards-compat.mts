@@ -3,7 +3,10 @@ import { dirname, resolve } from 'pathe'
 import { lt } from 'semver'
 import { devDependencies } from '../package.json'
 
-const typescriptVersion = devDependencies.typescript.replace('^', '')
+const typescriptVersion = (
+  devDependencies.typescript.match(/(?:npm:@typescript\/typescript\d@)?v?(\d+\.\d+\.\d+(?:-.+)?)$/)?.[1] ??
+  devDependencies.typescript.replace(/^[^\d]*/, '')
+)
 const testTsConfigRelativePath = '../test/node/tsconfig.json'
 
 if (lt(typescriptVersion, '5.0.0')) {

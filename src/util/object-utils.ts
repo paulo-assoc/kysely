@@ -1,5 +1,10 @@
-import { Temporal } from 'temporal-polyfill';
 import { ShallowRecord } from './type-utils.js';
+
+type TemporalNamespace = {
+  Instant: typeof Temporal.Instant;
+  PlainDateTime: typeof Temporal.PlainDateTime;
+  ZonedDateTime: typeof Temporal.ZonedDateTime;
+};
 
 export function isEmpty(obj: ArrayLike<unknown> | string | object): boolean {
   if (Array.isArray(obj) || isString(obj) || isBuffer(obj)) {
@@ -36,15 +41,18 @@ export function isDate(obj: unknown): obj is Date {
 }
 
 export function isTemporalInstant(obj: unknown): obj is Temporal.Instant {
-  return obj instanceof Temporal.Instant;
+  const temporal = (globalThis as typeof globalThis & { Temporal?: TemporalNamespace }).Temporal;
+  return temporal !== undefined && obj instanceof temporal.Instant;
 }
 
 export function isTemporalPlainDateTime(obj: unknown): obj is Temporal.PlainDateTime {
-  return obj instanceof Temporal.PlainDateTime;
+  const temporal = (globalThis as typeof globalThis & { Temporal?: TemporalNamespace }).Temporal;
+  return temporal !== undefined && obj instanceof temporal.PlainDateTime;
 }
 
 export function isTemporalZonedDateTime(obj: unknown): obj is Temporal.ZonedDateTime {
-  return obj instanceof Temporal.ZonedDateTime;
+  const temporal = (globalThis as typeof globalThis & { Temporal?: TemporalNamespace }).Temporal;
+  return temporal !== undefined && obj instanceof temporal.ZonedDateTime;
 }
 
 export function isBigInt(obj: unknown): obj is bigint {

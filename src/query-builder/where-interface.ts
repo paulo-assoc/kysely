@@ -17,7 +17,6 @@ export interface WhereInterface<DB, TB extends keyof DB> {
    *
    * ### Examples
    *
-   * <!-- siteExample("where", "Simple where clause", 10) -->
    *
    * `where` method calls are combined with `AND`:
    *
@@ -45,7 +44,6 @@ export interface WhereInterface<DB, TB extends keyof DB> {
    * sql`your operator`
    * ```
    *
-   * <!-- siteExample("where", "Where in", 20) -->
    *
    * Find multiple items using a list of identifiers:
    *
@@ -63,7 +61,6 @@ export interface WhereInterface<DB, TB extends keyof DB> {
    * select * from "person" where "id" in ($1, $2, $3)
    * ```
    *
-   * <!-- siteExample("where", "Object filter", 30) -->
    *
    * You can use the `and` function to create a simple equality
    * filter using an object
@@ -90,7 +87,6 @@ export interface WhereInterface<DB, TB extends keyof DB> {
    * )
    * ```
    *
-   * <!-- siteExample("where", "OR where", 40) -->
    *
    * To combine conditions using `OR`, you can use the expression builder.
    * There are two ways to create `OR` expressions. Both are shown in this
@@ -125,7 +121,6 @@ export interface WhereInterface<DB, TB extends keyof DB> {
    * )
    * ```
    *
-   * <!-- siteExample("where", "Conditional where calls", 50) -->
    *
    * You can add expressions conditionally like this:
    *
@@ -220,7 +215,6 @@ export interface WhereInterface<DB, TB extends keyof DB> {
    * select * from "person" where "id" in ($1, $2, $3)
    * ```
    *
-   * <!-- siteExample("where", "Complex where clause", 60) -->
    *
    * For complex `where` expressions you can pass in a single callback and
    * use the `ExpressionBuilder` to build your expression:
