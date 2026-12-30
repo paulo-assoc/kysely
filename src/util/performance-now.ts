@@ -1,4 +1,4 @@
-import { isFunction } from './object-utils.js'
+import { isFunction } from './object-utils.ts'
 
 export function performanceNow() {
   if (typeof performance !== 'undefined' && isFunction(performance.now)) {

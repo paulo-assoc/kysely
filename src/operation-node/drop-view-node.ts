@@ -1,6 +1,6 @@
-import { freeze } from '../util/object-utils.js'
-import { OperationNode } from './operation-node.js'
-import { SchemableIdentifierNode } from './schemable-identifier-node.js'
+import { freeze } from '../util/object-utils.ts'
+import { OperationNode } from './operation-node.ts'
+import { SchemableIdentifierNode } from './schemable-identifier-node.ts'
 
 export type DropViewNodeParams = Omit<Partial<DropViewNode>, 'kind' | 'name'>
 

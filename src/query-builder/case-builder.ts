@@ -1,21 +1,21 @@
-import { Expression } from '../expression/expression.js'
-import { ExpressionWrapper } from '../expression/expression-wrapper.js'
-import { freeze } from '../util/object-utils.js'
-import { ReferenceExpression } from '../parser/reference-parser.js'
-import { CaseNode } from '../operation-node/case-node.js'
-import { WhenNode } from '../operation-node/when-node.js'
+import { Expression } from '../expression/expression.ts'
+import { ExpressionWrapper } from '../expression/expression-wrapper.ts'
+import { freeze } from '../util/object-utils.ts'
+import { ReferenceExpression } from '../parser/reference-parser.ts'
+import { CaseNode } from '../operation-node/case-node.ts'
+import { WhenNode } from '../operation-node/when-node.ts'
 import {
   ComparisonOperatorExpression,
   OperandValueExpressionOrList,
   parseValueBinaryOperationOrExpression,
-} from '../parser/binary-operation-parser.js'
+} from '../parser/binary-operation-parser.ts'
 import {
   ExtractTypeFromValueExpression,
   isSafeImmediateValue,
   parseSafeImmediateValue,
   parseValueExpression,
-} from '../parser/value-parser.js'
-import { KyselyTypeError } from '../util/type-error.js'
+} from '../parser/value-parser.ts'
+import { KyselyTypeError } from '../util/type-error.ts'
 
 export class CaseBuilder<DB, TB extends keyof DB, W = unknown, O = never>
   implements Whenable<DB, TB, W, O>

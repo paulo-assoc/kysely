@@ -1,6 +1,6 @@
-import { DrainOuterGeneric } from '../util/type-utils.js'
-import { ExtractTypeFromReferenceExpression } from './reference-parser.js'
-import { ExtractTypeFromValueExpression } from './value-parser.js'
+import { DrainOuterGeneric } from '../util/type-utils.ts'
+import { ExtractTypeFromReferenceExpression } from './reference-parser.ts'
+import { ExtractTypeFromValueExpression } from './value-parser.ts'
 
 export type RefTuple2<DB, TB extends keyof DB, R1, R2> = DrainOuterGeneric<
   [

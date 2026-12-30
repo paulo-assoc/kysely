@@ -1,9 +1,9 @@
-import { freeze } from '../util/object-utils.js'
-import { OperationNode } from './operation-node.js'
-import { OrderByItemNode } from './order-by-item-node.js'
-import { OrderByNode } from './order-by-node.js'
-import { PartitionByItemNode } from './partition-by-item-node.js'
-import { PartitionByNode } from './partition-by-node.js'
+import { freeze } from '../util/object-utils.ts'
+import { OperationNode } from './operation-node.ts'
+import { OrderByItemNode } from './order-by-item-node.ts'
+import { OrderByNode } from './order-by-node.ts'
+import { PartitionByItemNode } from './partition-by-item-node.ts'
+import { PartitionByNode } from './partition-by-node.ts'
 
 export interface OverNode extends OperationNode {
   readonly kind: 'OverNode'

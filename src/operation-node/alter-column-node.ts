@@ -1,7 +1,7 @@
-import { OperationNode } from './operation-node.js'
-import { freeze } from '../util/object-utils.js'
-import { ColumnNode } from './column-node.js'
-import { RawNode } from './raw-node.js'
+import { OperationNode } from './operation-node.ts'
+import { freeze } from '../util/object-utils.ts'
+import { ColumnNode } from './column-node.ts'
+import { RawNode } from './raw-node.ts'
 
 export type AlterColumnNodeProps = Omit<AlterColumnNode, 'kind' | 'column'>
 

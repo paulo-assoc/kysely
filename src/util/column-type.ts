@@ -1,4 +1,4 @@
-import { DrainOuterGeneric } from './type-utils.js'
+import { DrainOuterGeneric } from './type-utils.ts'
 
 /**
  * This type can be used to specify a different type for

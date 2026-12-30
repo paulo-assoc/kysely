@@ -23,9 +23,8 @@
   },
   "scripts": {
     "clean": "rm -rf dist & rm -rf test/node/dist & rm -rf test/browser/bundle.js & rm -rf helpers",
-    "test": "nub run build && nub run test:typings && nub run test:esmimports && nub run test:esbuild && nub run test:exports",
+    "test": "nub run build && nub run test:typings && nub run test:esbuild && nub run test:exports",
     "test:typings": "tsd test/typings",
-    "test:esmimports": "node scripts/check-esm-imports.js",
     "test:esbuild": "esbuild --bundle --platform=node dist/esm/index.js --outfile=/dev/null",
     "test:exports": "attw --pack . --profile esm-only",
     "prettier": "prettier --write 'src/**/*.ts' 'test/**/*.ts'",

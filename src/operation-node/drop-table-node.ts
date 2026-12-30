@@ -1,6 +1,6 @@
-import { freeze } from '../util/object-utils.js'
-import { OperationNode } from './operation-node.js'
-import { TableNode } from './table-node.js'
+import { freeze } from '../util/object-utils.ts'
+import { OperationNode } from './operation-node.ts'
+import { TableNode } from './table-node.ts'
 
 export type DropTablexNodeParams = Omit<
   Partial<DropTableNode>,

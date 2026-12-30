@@ -1,8 +1,8 @@
-import { AliasNode } from '../operation-node/alias-node.js';
-import { CompiledQuery } from '../query-compiler/compiled-query.js';
-import { SelectModifierNode } from '../operation-node/select-modifier-node.js';
-import { JoinCallbackExpression, JoinReferenceExpression, parseJoin } from '../parser/join-parser.js';
-import { TableExpression, parseTable } from '../parser/table-parser.js';
+import { AliasNode } from '../operation-node/alias-node.ts';
+import { CompiledQuery } from '../query-compiler/compiled-query.ts';
+import { SelectModifierNode } from '../operation-node/select-modifier-node.ts';
+import { JoinCallbackExpression, JoinReferenceExpression, parseJoin } from '../parser/join-parser.ts';
+import { TableExpression, parseTable } from '../parser/table-parser.ts';
 import {
   parseSelectArg,
   parseSelectAll,
@@ -14,10 +14,10 @@ import {
   CallbackSelection,
   ExtractTypeFromSelectExpression,
   parseSelectValueExpression,
-} from '../parser/select-parser.js';
-import { parseReferenceExpressionOrList, ReferenceExpression, ReferenceExpressionOrList } from '../parser/reference-parser.js';
-import { SelectQueryNode } from '../operation-node/select-query-node.js';
-import { QueryNode } from '../operation-node/query-node.js';
+} from '../parser/select-parser.ts';
+import { parseReferenceExpressionOrList, ReferenceExpression, ReferenceExpressionOrList } from '../parser/reference-parser.ts';
+import { SelectQueryNode } from '../operation-node/select-query-node.ts';
+import { QueryNode } from '../operation-node/query-node.ts';
 import {
   AnyArrayPropertyPathWithTable,
   DrainOuterGeneric,
@@ -31,43 +31,43 @@ import {
   ExtractPropertyPathType,
   AnyPropertyPathWithTable,
   AnyArrayPropertyPath,
-} from '../util/type-utils.js';
-import { DirectedOrderByStringReference, OrderByExpression, OrderByModifiers, parseOrderBy } from '../parser/order-by-parser.js';
-import { LimitNode } from '../operation-node/limit-node.js';
-import { OffsetNode } from '../operation-node/offset-node.js';
-import { Compilable } from '../util/compilable.js';
-import { QueryExecutor } from '../query-executor/query-executor.js';
-import { QueryId } from '../util/query-id.js';
-import { asArray, freeze } from '../util/object-utils.js';
-import { GroupByArg, parseGroupBy } from '../parser/group-by-parser.js';
-import { KyselyPlugin } from '../plugin/kysely-plugin.js';
-import { WhereInterface } from './where-interface.js';
-import { isNoResultErrorConstructor, NoResultError, NoResultErrorConstructor } from './no-result-error.js';
-import { HavingInterface } from './having-interface.js';
-import { IdentifierNode } from '../operation-node/identifier-node.js';
-import { SetOperandExpression, parseSetOperations } from '../parser/set-operation-parser.js';
-import { AliasedExpression, Expression } from '../expression/expression.js';
+} from '../util/type-utils.ts';
+import { DirectedOrderByStringReference, OrderByExpression, OrderByModifiers, parseOrderBy } from '../parser/order-by-parser.ts';
+import { LimitNode } from '../operation-node/limit-node.ts';
+import { OffsetNode } from '../operation-node/offset-node.ts';
+import { Compilable } from '../util/compilable.ts';
+import { QueryExecutor } from '../query-executor/query-executor.ts';
+import { QueryId } from '../util/query-id.ts';
+import { asArray, freeze } from '../util/object-utils.ts';
+import { GroupByArg, parseGroupBy } from '../parser/group-by-parser.ts';
+import { KyselyPlugin } from '../plugin/kysely-plugin.ts';
+import { WhereInterface } from './where-interface.ts';
+import { isNoResultErrorConstructor, NoResultError, NoResultErrorConstructor } from './no-result-error.ts';
+import { HavingInterface } from './having-interface.ts';
+import { IdentifierNode } from '../operation-node/identifier-node.ts';
+import { SetOperandExpression, parseSetOperations } from '../parser/set-operation-parser.ts';
+import { AliasedExpression, Expression } from '../expression/expression.ts';
 import {
   ComparisonOperatorExpression,
   OperandValueExpressionOrList,
   parseValueBinaryOperationOrExpression,
   parseReferentialBinaryOperation,
-} from '../parser/binary-operation-parser.js';
-import { KyselyTypeError } from '../util/type-error.js';
-import { Selectable } from '../util/column-type.js';
-import { ExpressionOrFactory } from '../parser/expression-parser.js';
-import { ExpressionWrapper } from '../expression/expression-wrapper.js';
-import { SelectQueryBuilderExpression } from './select-query-builder-expression.js';
-import { ValueExpression, parseValueExpression } from '../parser/value-parser.js';
-import { FetchModifier } from '../operation-node/fetch-node.js';
-import { parseFetch } from '../parser/fetch-parser.js';
-import { TopModifier } from '../operation-node/top-node.js';
-import { parseTop } from '../parser/top-parser.js';
-import { JoinType } from '../operation-node/join-node.js';
-import { OrderByInterface } from './order-by-interface.js';
+} from '../parser/binary-operation-parser.ts';
+import { KyselyTypeError } from '../util/type-error.ts';
+import { Selectable } from '../util/column-type.ts';
+import { ExpressionOrFactory } from '../parser/expression-parser.ts';
+import { ExpressionWrapper } from '../expression/expression-wrapper.ts';
+import { SelectQueryBuilderExpression } from './select-query-builder-expression.ts';
+import { ValueExpression, parseValueExpression } from '../parser/value-parser.ts';
+import { FetchModifier } from '../operation-node/fetch-node.ts';
+import { parseFetch } from '../parser/fetch-parser.ts';
+import { TopModifier } from '../operation-node/top-node.ts';
+import { parseTop } from '../parser/top-parser.ts';
+import { JoinType } from '../operation-node/join-node.ts';
+import { OrderByInterface } from './order-by-interface.ts';
 import { FeedOptions } from '@azure/cosmos';
-import { FeedResult } from '../driver/database-connection.js';
-import { FunctionModule } from './function-module.js';
+import { FeedResult } from '../driver/database-connection.ts';
+import { FunctionModule } from './function-module.ts';
 
 export type JoinArrayProperty<DB, TB extends keyof DB, O, P extends string, A extends string> = P extends `${infer T}.${infer Rest}`
   ? T extends TB

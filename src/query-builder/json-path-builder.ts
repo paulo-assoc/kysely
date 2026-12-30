@@ -2,19 +2,19 @@ import {
   AliasableExpression,
   AliasedExpression,
   Expression,
-} from '../expression/expression.js'
-import { AliasNode } from '../operation-node/alias-node.js'
-import { IdentifierNode } from '../operation-node/identifier-node.js'
-import { JSONOperatorChainNode } from '../operation-node/json-operator-chain-node.js'
+} from '../expression/expression.ts'
+import { AliasNode } from '../operation-node/alias-node.ts'
+import { IdentifierNode } from '../operation-node/identifier-node.ts'
+import { JSONOperatorChainNode } from '../operation-node/json-operator-chain-node.ts'
 import {
   JSONPathLegNode,
   JSONPathLegType,
-} from '../operation-node/json-path-leg-node.js'
-import { JSONPathNode } from '../operation-node/json-path-node.js'
-import { JSONReferenceNode } from '../operation-node/json-reference-node.js'
-import { isOperationNodeSource } from '../operation-node/operation-node-source.js'
-import { OperationNode } from '../operation-node/operation-node.js'
-import { ValueNode } from '../operation-node/value-node.js'
+} from '../operation-node/json-path-leg-node.ts'
+import { JSONPathNode } from '../operation-node/json-path-node.ts'
+import { JSONReferenceNode } from '../operation-node/json-reference-node.ts'
+import { isOperationNodeSource } from '../operation-node/operation-node-source.ts'
+import { OperationNode } from '../operation-node/operation-node.ts'
+import { ValueNode } from '../operation-node/value-node.ts'
 
 export class JSONPathBuilder<S, O = S> {
   readonly #node: JSONReferenceNode | JSONPathNode

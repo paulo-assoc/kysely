@@ -1,8 +1,8 @@
-import { OperationNode } from './operation-node.js'
-import { ColumnNode } from './column-node.js'
-import { TableNode } from './table-node.js'
-import { freeze } from '../util/object-utils.js'
-import { ArrayItemType } from '../util/type-utils.js'
+import { OperationNode } from './operation-node.ts'
+import { ColumnNode } from './column-node.ts'
+import { TableNode } from './table-node.ts'
+import { freeze } from '../util/object-utils.ts'
+import { ArrayItemType } from '../util/type-utils.ts'
 
 export const ON_MODIFY_FOREIGN_ACTIONS = [
   'no action',

@@ -1,7 +1,7 @@
-import { ConnectionProvider } from '../driver/connection-provider.js'
-import { DatabaseConnection } from '../driver/database-connection.js'
-import { Deferred } from './deferred.js'
-import { freeze } from './object-utils.js'
+import { ConnectionProvider } from '../driver/connection-provider.ts'
+import { DatabaseConnection } from '../driver/database-connection.ts'
+import { Deferred } from './deferred.ts'
+import { freeze } from './object-utils.ts'
 
 export interface ControlledConnection {
   readonly connection: DatabaseConnection

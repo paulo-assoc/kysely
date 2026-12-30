@@ -1,10 +1,10 @@
-import { AliasNode } from '../operation-node/alias-node.js'
+import { AliasNode } from '../operation-node/alias-node.ts'
 import {
   isOperationNodeSource,
   OperationNodeSource,
-} from '../operation-node/operation-node-source.js'
-import { OperationNode } from '../operation-node/operation-node.js'
-import { isObject, isString } from '../util/object-utils.js'
+} from '../operation-node/operation-node-source.ts'
+import { OperationNode } from '../operation-node/operation-node.ts'
+import { isObject, isString } from '../util/object-utils.ts'
 
 /**
  * `Expression` represents an arbitrary SQL expression with a type.

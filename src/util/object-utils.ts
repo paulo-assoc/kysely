@@ -1,4 +1,4 @@
-import { ShallowRecord } from './type-utils.js';
+import { ShallowRecord } from './type-utils.ts';
 
 type TemporalNamespace = {
   Instant: typeof Temporal.Instant;

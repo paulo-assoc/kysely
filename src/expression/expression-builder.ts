@@ -1,8 +1,8 @@
-import { SelectQueryBuilder, createSelectQueryBuilder } from '../query-builder/select-query-builder.js';
-import { SelectQueryNode } from '../operation-node/select-query-node.js';
-import { parseTableExpressionOrList, TableExpressionOrList, parseTable } from '../parser/table-parser.js';
-import { createQueryId } from '../util/query-id.js';
-import { createFunctionModule, FunctionModule } from '../query-builder/function-module.js';
+import { SelectQueryBuilder, createSelectQueryBuilder } from '../query-builder/select-query-builder.ts';
+import { SelectQueryNode } from '../operation-node/select-query-node.ts';
+import { parseTableExpressionOrList, TableExpressionOrList, parseTable } from '../parser/table-parser.ts';
+import { createQueryId } from '../util/query-id.ts';
+import { createFunctionModule, FunctionModule } from '../query-builder/function-module.ts';
 import {
   ExtractTypeFromReferenceExpression,
   parseJSONReference,
@@ -11,8 +11,8 @@ import {
   ReferenceExpression,
   SimpleReferenceExpression,
   AnyReference,
-} from '../parser/reference-parser.js';
-import { QueryExecutor } from '../query-executor/query-executor.js';
+} from '../parser/reference-parser.ts';
+import { QueryExecutor } from '../query-executor/query-executor.ts';
 import {
   BinaryOperatorExpression,
   FilterObject,
@@ -22,30 +22,30 @@ import {
   parseFilterObject,
   parseValueBinaryOperation,
   parseValueBinaryOperationOrExpression,
-} from '../parser/binary-operation-parser.js';
-import { Expression } from './expression.js';
-import { ParensNode } from '../operation-node/parens-node.js';
-import { ExpressionWrapper } from './expression-wrapper.js';
-import { ComparisonOperator, JSONOperatorWith$, OperatorNode, UnaryOperator } from '../operation-node/operator-node.js';
-import { IsNever, SqlBool } from '../util/type-utils.js';
-import { parseUnaryOperation } from '../parser/unary-operation-parser.js';
-import { ExtractTypeFromValueExpression, parseSafeImmediateValue, parseValueExpression } from '../parser/value-parser.js';
-import { NOOP_QUERY_EXECUTOR } from '../query-executor/noop-query-executor.js';
-import { CaseBuilder } from '../query-builder/case-builder.js';
-import { CaseNode } from '../operation-node/case-node.js';
-import { isReadonlyArray, isUndefined } from '../util/object-utils.js';
-import { JSONPathBuilder } from '../query-builder/json-path-builder.js';
-import { OperandExpression } from '../parser/expression-parser.js';
-import { BinaryOperationNode } from '../operation-node/binary-operation-node.js';
-import { AndNode } from '../operation-node/and-node.js';
-import { RefTuple2, RefTuple3, RefTuple4, RefTuple5, ValTuple2, ValTuple3, ValTuple4, ValTuple5 } from '../parser/tuple-parser.js';
-import { TupleNode } from '../operation-node/tuple-node.js';
-import { Selectable } from '../util/column-type.js';
-import { JSONPathNode } from '../operation-node/json-path-node.js';
-import { KyselyTypeError } from '../util/type-error.js';
-import { DataTypeExpression, parseDataTypeExpression } from '../parser/data-type-parser.js';
-import { CastNode } from '../operation-node/cast-node.js';
-import { SelectFrom } from '../parser/select-from-parser.js';
+} from '../parser/binary-operation-parser.ts';
+import { Expression } from './expression.ts';
+import { ParensNode } from '../operation-node/parens-node.ts';
+import { ExpressionWrapper } from './expression-wrapper.ts';
+import { ComparisonOperator, JSONOperatorWith$, OperatorNode, UnaryOperator } from '../operation-node/operator-node.ts';
+import { IsNever, SqlBool } from '../util/type-utils.ts';
+import { parseUnaryOperation } from '../parser/unary-operation-parser.ts';
+import { ExtractTypeFromValueExpression, parseSafeImmediateValue, parseValueExpression } from '../parser/value-parser.ts';
+import { NOOP_QUERY_EXECUTOR } from '../query-executor/noop-query-executor.ts';
+import { CaseBuilder } from '../query-builder/case-builder.ts';
+import { CaseNode } from '../operation-node/case-node.ts';
+import { isReadonlyArray, isUndefined } from '../util/object-utils.ts';
+import { JSONPathBuilder } from '../query-builder/json-path-builder.ts';
+import { OperandExpression } from '../parser/expression-parser.ts';
+import { BinaryOperationNode } from '../operation-node/binary-operation-node.ts';
+import { AndNode } from '../operation-node/and-node.ts';
+import { RefTuple2, RefTuple3, RefTuple4, RefTuple5, ValTuple2, ValTuple3, ValTuple4, ValTuple5 } from '../parser/tuple-parser.ts';
+import { TupleNode } from '../operation-node/tuple-node.ts';
+import { Selectable } from '../util/column-type.ts';
+import { JSONPathNode } from '../operation-node/json-path-node.ts';
+import { KyselyTypeError } from '../util/type-error.ts';
+import { DataTypeExpression, parseDataTypeExpression } from '../parser/data-type-parser.ts';
+import { CastNode } from '../operation-node/cast-node.ts';
+import { SelectFrom } from '../parser/select-from-parser.ts';
 
 export interface ExpressionBuilder<DB, TB extends keyof DB> {
   /**

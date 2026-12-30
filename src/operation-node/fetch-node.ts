@@ -1,5 +1,5 @@
-import { OperationNode } from './operation-node.js'
-import { ValueNode } from './value-node.js'
+import { OperationNode } from './operation-node.ts'
+import { ValueNode } from './value-node.ts'
 
 export type FetchModifier = 'only' | 'with ties'
 

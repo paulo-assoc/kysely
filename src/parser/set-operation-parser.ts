@@ -1,14 +1,14 @@
 import {
   ExpressionBuilder,
   createExpressionBuilder,
-} from '../expression/expression-builder.js'
-import { Expression } from '../expression/expression.js'
+} from '../expression/expression-builder.ts'
+import { Expression } from '../expression/expression.ts'
 import {
   SetOperator,
   SetOperationNode,
-} from '../operation-node/set-operation-node.js'
-import { isFunction, isReadonlyArray } from '../util/object-utils.js'
-import { parseExpression } from './expression-parser.js'
+} from '../operation-node/set-operation-node.ts'
+import { isFunction, isReadonlyArray } from '../util/object-utils.ts'
+import { parseExpression } from './expression-parser.ts'
 
 export type SetOperandExpression<DB, O> =
   | Expression<O>

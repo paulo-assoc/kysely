@@ -1,12 +1,12 @@
-import { ExpressionWrapper } from '../expression/expression-wrapper.js'
-import { Expression } from '../expression/expression.js'
-import { AliasNode } from '../operation-node/alias-node.js'
-import { ColumnNode } from '../operation-node/column-node.js'
-import { IdentifierNode } from '../operation-node/identifier-node.js'
-import { ReferenceNode } from '../operation-node/reference-node.js'
-import { SelectQueryNode } from '../operation-node/select-query-node.js'
-import { TableNode } from '../operation-node/table-node.js'
-import { ValueNode } from '../operation-node/value-node.js'
+import { ExpressionWrapper } from '../expression/expression-wrapper.ts'
+import { Expression } from '../expression/expression.ts'
+import { AliasNode } from '../operation-node/alias-node.ts'
+import { ColumnNode } from '../operation-node/column-node.ts'
+import { IdentifierNode } from '../operation-node/identifier-node.ts'
+import { ReferenceNode } from '../operation-node/reference-node.ts'
+import { SelectQueryNode } from '../operation-node/select-query-node.ts'
+import { TableNode } from '../operation-node/table-node.ts'
+import { ValueNode } from '../operation-node/value-node.ts'
 
 export function getJsonObjectArgs(
   node: SelectQueryNode,

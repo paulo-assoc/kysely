@@ -1,7 +1,7 @@
-import { freeze } from '../util/object-utils.js'
-import { JSONPathLegNode } from './json-path-leg-node.js'
-import { OperationNode } from './operation-node.js'
-import { OperatorNode } from './operator-node.js'
+import { freeze } from '../util/object-utils.ts'
+import { JSONPathLegNode } from './json-path-leg-node.ts'
+import { OperationNode } from './operation-node.ts'
+import { OperatorNode } from './operator-node.ts'
 
 export interface JSONPathNode extends OperationNode {
   readonly kind: 'JSONPathNode'

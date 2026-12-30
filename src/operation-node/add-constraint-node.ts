@@ -1,6 +1,6 @@
-import { OperationNode } from './operation-node.js'
-import { freeze } from '../util/object-utils.js'
-import { ConstraintNode } from './constraint-node.js'
+import { OperationNode } from './operation-node.ts'
+import { freeze } from '../util/object-utils.ts'
+import { ConstraintNode } from './constraint-node.ts'
 
 export interface AddConstraintNode extends OperationNode {
   readonly kind: 'AddConstraintNode'

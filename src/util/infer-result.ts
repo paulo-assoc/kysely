@@ -1,6 +1,6 @@
-import { CompiledQuery } from '../query-compiler/compiled-query.js'
-import { Compilable } from './compilable.js'
-import { Simplify } from './type-utils.js'
+import { CompiledQuery } from '../query-compiler/compiled-query.ts'
+import { Compilable } from './compilable.ts'
+import { Simplify } from './type-utils.ts'
 
 /**
  * A helper type that allows inferring a select/insert/update/delete query's result

@@ -1,8 +1,8 @@
-import { OperationNode } from './operation-node.js'
-import { ColumnNode } from './column-node.js'
-import { TableNode } from './table-node.js'
-import { SelectAllNode } from './select-all-node.js'
-import { freeze } from '../util/object-utils.js'
+import { OperationNode } from './operation-node.ts'
+import { ColumnNode } from './column-node.ts'
+import { TableNode } from './table-node.ts'
+import { SelectAllNode } from './select-all-node.ts'
+import { freeze } from '../util/object-utils.ts'
 
 export interface ReferenceNode extends OperationNode {
   readonly kind: 'ReferenceNode'

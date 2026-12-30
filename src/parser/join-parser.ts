@@ -1,9 +1,9 @@
-import { JoinNode, JoinType } from '../operation-node/join-node.js';
-import { JoinBuilder } from '../query-builder/join-builder.js';
-import { AnyColumn, AnyColumnWithTable, DrainOuterGeneric } from '../util/type-utils.js';
-import { parseReferentialBinaryOperation } from './binary-operation-parser.js';
-import { createJoinBuilder, createSubqueryJoinBuilder } from './parse-utils.js';
-import { From, FromTables, TableExpression, parseJoinExpression, parseTableExpression } from './table-parser.js';
+import { JoinNode, JoinType } from '../operation-node/join-node.ts';
+import { JoinBuilder } from '../query-builder/join-builder.ts';
+import { AnyColumn, AnyColumnWithTable, DrainOuterGeneric } from '../util/type-utils.ts';
+import { parseReferentialBinaryOperation } from './binary-operation-parser.ts';
+import { createJoinBuilder, createSubqueryJoinBuilder } from './parse-utils.ts';
+import { From, FromTables, TableExpression, parseJoinExpression, parseTableExpression } from './table-parser.ts';
 
 export type JoinReferenceExpression<DB, TB extends keyof DB, TE> = DrainOuterGeneric<AnyJoinColumn<DB, TB, TE> | AnyJoinColumnWithTable<DB, TB, TE>>;
 

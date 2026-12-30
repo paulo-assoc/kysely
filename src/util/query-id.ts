@@ -1,4 +1,4 @@
-import { randomString } from './random-string.js'
+import { randomString } from './random-string.ts'
 
 export interface QueryId {
   readonly queryId: string

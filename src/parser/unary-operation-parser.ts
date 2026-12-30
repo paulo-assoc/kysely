@@ -1,10 +1,10 @@
-import { OperatorNode, UnaryOperator } from '../operation-node/operator-node.js'
-import { UnaryOperationNode } from '../operation-node/unary-operation-node.js'
-import { ExpressionOrFactory } from './expression-parser.js'
+import { OperatorNode, UnaryOperator } from '../operation-node/operator-node.ts'
+import { UnaryOperationNode } from '../operation-node/unary-operation-node.ts'
+import { ExpressionOrFactory } from './expression-parser.ts'
 import {
   parseReferenceExpression,
   ReferenceExpression,
-} from './reference-parser.js'
+} from './reference-parser.ts'
 
 export type ExistsExpression<DB, TB extends keyof DB> = ExpressionOrFactory<
   DB,

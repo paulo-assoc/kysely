@@ -1,5 +1,5 @@
-import { FetchModifier, FetchNode } from '../operation-node/fetch-node.js'
-import { isBigInt, isNumber } from '../util/object-utils.js'
+import { FetchModifier, FetchNode } from '../operation-node/fetch-node.ts'
+import { isBigInt, isNumber } from '../util/object-utils.ts'
 
 export function parseFetch(
   rowCount: number | bigint,

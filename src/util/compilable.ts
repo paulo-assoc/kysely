@@ -1,5 +1,5 @@
-import { CompiledQuery } from '../query-compiler/compiled-query.js'
-import { isFunction, isObject } from './object-utils.js'
+import { CompiledQuery } from '../query-compiler/compiled-query.ts'
+import { isFunction, isObject } from './object-utils.ts'
 
 export interface Compilable<O = unknown> {
   compile(): CompiledQuery<O>

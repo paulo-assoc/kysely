@@ -1,4 +1,4 @@
-import { DynamicReferenceBuilder } from './dynamic-reference-builder.js'
+import { DynamicReferenceBuilder } from './dynamic-reference-builder.ts'
 
 export class DynamicModule {
   /**

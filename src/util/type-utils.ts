@@ -1,10 +1,10 @@
-import { KyselyTypeError } from './type-error.js';
-import { Kysely } from '../kysely.js';
-import { sql } from '../raw-builder/sql.js';
+import { KyselyTypeError } from './type-error.ts';
+import { Kysely } from '../kysely.ts';
+import { sql } from '../raw-builder/sql.ts';
 import { Point } from 'geojson';
-import { SelectExpression } from '../parser/select-parser.js';
-import { AliasedExpressionOrFactory } from '../parser/expression-parser.js';
-import { StringReference } from '../parser/reference-parser.js';
+import { SelectExpression } from '../parser/select-parser.ts';
+import { AliasedExpressionOrFactory } from '../parser/expression-parser.ts';
+import { StringReference } from '../parser/reference-parser.ts';
 
 /**
  * Given a database type and a union of table names in that db, returns

@@ -1,7 +1,7 @@
-import { freeze } from '../util/object-utils.js'
-import { OperationNode } from './operation-node.js'
-import { SchemableIdentifierNode } from './schemable-identifier-node.js'
-import { TableNode } from './table-node.js'
+import { freeze } from '../util/object-utils.ts'
+import { OperationNode } from './operation-node.ts'
+import { SchemableIdentifierNode } from './schemable-identifier-node.ts'
+import { TableNode } from './table-node.ts'
 
 export type DropIndexNodeProps = Omit<DropIndexNode, 'kind' | 'name'>
 

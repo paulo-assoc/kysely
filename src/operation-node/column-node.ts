@@ -1,6 +1,6 @@
-import { freeze } from '../util/object-utils.js'
-import { IdentifierNode } from './identifier-node.js'
-import { OperationNode } from './operation-node.js'
+import { freeze } from '../util/object-utils.ts'
+import { IdentifierNode } from './identifier-node.ts'
+import { OperationNode } from './operation-node.ts'
 
 export interface ColumnNode extends OperationNode {
   readonly kind: 'ColumnNode'

@@ -1,4 +1,4 @@
-import { DatabaseConnection } from './database-connection.js'
+import { DatabaseConnection } from './database-connection.ts'
 
 export interface ConnectionProvider {
   /**

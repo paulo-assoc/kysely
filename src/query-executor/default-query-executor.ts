@@ -1,13 +1,13 @@
-import { ConnectionProvider } from '../driver/connection-provider.js'
-import { DatabaseConnection } from '../driver/database-connection.js'
-import { CompiledQuery } from '../query-compiler/compiled-query.js'
+import { ConnectionProvider } from '../driver/connection-provider.ts'
+import { DatabaseConnection } from '../driver/database-connection.ts'
+import { CompiledQuery } from '../query-compiler/compiled-query.ts'
 import {
   RootOperationNode,
   QueryCompiler,
-} from '../query-compiler/query-compiler.js'
-import { KyselyPlugin } from '../plugin/kysely-plugin.js'
-import { QueryExecutorBase } from './query-executor-base.js'
-import { QueryId } from '../util/query-id.js'
+} from '../query-compiler/query-compiler.ts'
+import { KyselyPlugin } from '../plugin/kysely-plugin.ts'
+import { QueryExecutorBase } from './query-executor-base.ts'
+import { QueryId } from '../util/query-id.ts'
 
 export class DefaultQueryExecutor extends QueryExecutorBase {
   #compiler: QueryCompiler

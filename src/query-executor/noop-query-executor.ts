@@ -1,6 +1,6 @@
-import { CompiledQuery } from '../query-compiler/compiled-query.js'
-import { KyselyPlugin } from '../plugin/kysely-plugin.js'
-import { QueryExecutorBase } from './query-executor-base.js'
+import { CompiledQuery } from '../query-compiler/compiled-query.ts'
+import { KyselyPlugin } from '../plugin/kysely-plugin.ts'
+import { QueryExecutorBase } from './query-executor-base.ts'
 
 /**
  * A {@link QueryExecutor} subclass that can be used when you don't

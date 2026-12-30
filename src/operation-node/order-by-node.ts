@@ -1,6 +1,6 @@
-import { freeze } from '../util/object-utils.js'
-import { OperationNode } from './operation-node.js'
-import { OrderByItemNode } from './order-by-item-node.js'
+import { freeze } from '../util/object-utils.ts'
+import { OperationNode } from './operation-node.ts'
+import { OrderByItemNode } from './order-by-item-node.ts'
 
 export interface OrderByNode extends OperationNode {
   readonly kind: 'OrderByNode'

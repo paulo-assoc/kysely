@@ -1,14 +1,14 @@
-import { JoinNode, JoinType } from '../operation-node/join-node.js';
-import { OverNode } from '../operation-node/over-node.js';
-import { SelectQueryNode } from '../operation-node/select-query-node.js';
-import { JoinBuilder } from '../query-builder/join-builder.js';
-import { OverBuilder } from '../query-builder/over-builder.js';
-import { SelectQueryBuilder, createSelectQueryBuilder as newSelectQueryBuilder } from '../query-builder/select-query-builder.js';
-import { createFunctionModule } from '../query-builder/function-module.js';
-import { QueryCreator } from '../query-creator.js';
-import { NOOP_QUERY_EXECUTOR } from '../query-executor/noop-query-executor.js';
-import { createQueryId } from '../util/query-id.js';
-import { parseJoinExpression, parseTableExpression, parseTableExpressionOrList, TableExpression } from './table-parser.js';
+import { JoinNode, JoinType } from '../operation-node/join-node.ts';
+import { OverNode } from '../operation-node/over-node.ts';
+import { SelectQueryNode } from '../operation-node/select-query-node.ts';
+import { JoinBuilder } from '../query-builder/join-builder.ts';
+import { OverBuilder } from '../query-builder/over-builder.ts';
+import { SelectQueryBuilder, createSelectQueryBuilder as newSelectQueryBuilder } from '../query-builder/select-query-builder.ts';
+import { createFunctionModule } from '../query-builder/function-module.ts';
+import { QueryCreator } from '../query-creator.ts';
+import { NOOP_QUERY_EXECUTOR } from '../query-executor/noop-query-executor.ts';
+import { createQueryId } from '../util/query-id.ts';
+import { parseJoinExpression, parseTableExpression, parseTableExpressionOrList, TableExpression } from './table-parser.ts';
 
 export function createSelectQueryBuilder(): SelectQueryBuilder<any, any, any> {
   return newSelectQueryBuilder({

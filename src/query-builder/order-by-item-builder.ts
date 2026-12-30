@@ -1,9 +1,9 @@
-import { CollateNode } from '../operation-node/collate-node.js'
-import { OperationNodeSource } from '../operation-node/operation-node-source.js'
-import { OrderByItemNode } from '../operation-node/order-by-item-node.js'
-import { RawNode } from '../operation-node/raw-node.js'
-import { Collation } from '../parser/collate-parser.js'
-import { freeze } from '../util/object-utils.js'
+import { CollateNode } from '../operation-node/collate-node.ts'
+import { OperationNodeSource } from '../operation-node/operation-node-source.ts'
+import { OrderByItemNode } from '../operation-node/order-by-item-node.ts'
+import { RawNode } from '../operation-node/raw-node.ts'
+import { Collation } from '../parser/collate-parser.ts'
+import { freeze } from '../util/object-utils.ts'
 
 export class OrderByItemBuilder implements OperationNodeSource {
   readonly #props: OrderByItemBuilderProps

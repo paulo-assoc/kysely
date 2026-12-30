@@ -1,24 +1,24 @@
-import { BinaryOperationNode } from '../operation-node/binary-operation-node.js';
-import { isBoolean, isNull, isString, isUndefined } from '../util/object-utils.js';
-import { OperationNodeSource, isOperationNodeSource } from '../operation-node/operation-node-source.js';
-import { OperatorNode, ComparisonOperator, BinaryOperator, Operator, OPERATORS } from '../operation-node/operator-node.js';
+import { BinaryOperationNode } from '../operation-node/binary-operation-node.ts';
+import { isBoolean, isNull, isString, isUndefined } from '../util/object-utils.ts';
+import { OperationNodeSource, isOperationNodeSource } from '../operation-node/operation-node-source.ts';
+import { OperatorNode, ComparisonOperator, BinaryOperator, Operator, OPERATORS } from '../operation-node/operator-node.ts';
 import {
   ExtractTypeFromReferenceExpression,
   ExtractTypeFromStringReference,
   parseReferenceExpression,
   ReferenceExpression,
   AnyReference,
-} from './reference-parser.js';
-import { parseValueExpression, parseValueExpressionOrList, ValueExpression, ValueExpressionOrList } from './value-parser.js';
-import { ValueNode } from '../operation-node/value-node.js';
-import { OperationNode } from '../operation-node/operation-node.js';
-import { Expression } from '../expression/expression.js';
-import { SelectType } from '../util/column-type.js';
-import { AndNode } from '../operation-node/and-node.js';
-import { ParensNode } from '../operation-node/parens-node.js';
-import { OrNode } from '../operation-node/or-node.js';
-import { WhenNode } from '../operation-node/when-node.js';
-import { RawNode } from '../operation-node/raw-node.js';
+} from './reference-parser.ts';
+import { parseValueExpression, parseValueExpressionOrList, ValueExpression, ValueExpressionOrList } from './value-parser.ts';
+import { ValueNode } from '../operation-node/value-node.ts';
+import { OperationNode } from '../operation-node/operation-node.ts';
+import { Expression } from '../expression/expression.ts';
+import { SelectType } from '../util/column-type.ts';
+import { AndNode } from '../operation-node/and-node.ts';
+import { ParensNode } from '../operation-node/parens-node.ts';
+import { OrNode } from '../operation-node/or-node.ts';
+import { WhenNode } from '../operation-node/when-node.ts';
+import { RawNode } from '../operation-node/raw-node.ts';
 
 export type OperandValueExpression<DB, TB extends keyof DB, RE> = ValueExpression<DB, TB, ExtractTypeFromReferenceExpression<DB, TB, RE>>;
 

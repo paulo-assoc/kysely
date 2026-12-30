@@ -1,9 +1,9 @@
-import { freeze } from '../util/object-utils.js'
-import { OperationNode } from './operation-node.js'
-import { TableNode } from './table-node.js'
-import { ConstraintNode } from './constraint-node.js'
-import { ColumnDefinitionNode } from './column-definition-node.js'
-import { ArrayItemType } from '../util/type-utils.js'
+import { freeze } from '../util/object-utils.ts'
+import { OperationNode } from './operation-node.ts'
+import { TableNode } from './table-node.ts'
+import { ConstraintNode } from './constraint-node.ts'
+import { ColumnDefinitionNode } from './column-definition-node.ts'
+import { ArrayItemType } from '../util/type-utils.ts'
 
 export const ON_COMMIT_ACTIONS = ['preserve rows', 'delete rows', 'drop']
 export type OnCommitAction = ArrayItemType<typeof ON_COMMIT_ACTIONS>

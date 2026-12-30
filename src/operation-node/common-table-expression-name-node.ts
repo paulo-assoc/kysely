@@ -1,7 +1,7 @@
-import { freeze } from '../util/object-utils.js'
-import { ColumnNode } from './column-node.js'
-import { OperationNode } from './operation-node.js'
-import { TableNode } from './table-node.js'
+import { freeze } from '../util/object-utils.ts'
+import { ColumnNode } from './column-node.ts'
+import { OperationNode } from './operation-node.ts'
+import { TableNode } from './table-node.ts'
 
 export interface CommonTableExpressionNameNode extends OperationNode {
   readonly kind: 'CommonTableExpressionNameNode'

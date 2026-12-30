@@ -1,4 +1,4 @@
-import { ExtractTypeFromReferenceExpression } from './reference-parser.js'
+import { ExtractTypeFromReferenceExpression } from './reference-parser.ts'
 
 export type ExtractTypeFromCoalesce1<
   DB,

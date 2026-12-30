@@ -1,8 +1,8 @@
-import { AliasNode } from '../operation-node/alias-node.js';
-import { ColumnNode } from '../operation-node/column-node.js';
-import { ReferenceNode } from '../operation-node/reference-node.js';
-import { TableNode } from '../operation-node/table-node.js';
-import { isReadonlyArray, isString } from '../util/object-utils.js';
+import { AliasNode } from '../operation-node/alias-node.ts';
+import { ColumnNode } from '../operation-node/column-node.ts';
+import { ReferenceNode } from '../operation-node/reference-node.ts';
+import { TableNode } from '../operation-node/table-node.ts';
+import { isReadonlyArray, isString } from '../util/object-utils.ts';
 import {
   AnyArrayPropertyPath,
   AnyArrayPropertyPathWithTable,
@@ -20,21 +20,21 @@ import {
   AnyStringPropertyPathWithTable,
   ExtractColumnType,
   ExtractPropertyPathType,
-} from '../util/type-utils.js';
-import { SelectQueryBuilderExpression } from '../query-builder/select-query-builder-expression.js';
-import { parseExpression, ExpressionOrFactory, isExpressionOrFactory } from './expression-parser.js';
-import { DynamicReferenceBuilder } from '../dynamic/dynamic-reference-builder.js';
-import { SelectType, UpdateType } from '../util/column-type.js';
-import { IdentifierNode } from '../operation-node/identifier-node.js';
-import { OperationNode } from '../operation-node/operation-node.js';
-import { Expression } from '../expression/expression.js';
-import { SimpleReferenceExpressionNode } from '../operation-node/simple-reference-expression-node.js';
-import { OrderByDirection, isOrderByDirection, parseOrderBy } from './order-by-parser.js';
-import { JSONOperatorWith$, OperatorNode, isJSONOperator } from '../operation-node/operator-node.js';
-import { JSONReferenceNode } from '../operation-node/json-reference-node.js';
-import { JSONOperatorChainNode } from '../operation-node/json-operator-chain-node.js';
-import { JSONPathNode } from '../operation-node/json-path-node.js';
-import { ExtractTypeFromStringSelectExpression } from './select-parser.js';
+} from '../util/type-utils.ts';
+import { SelectQueryBuilderExpression } from '../query-builder/select-query-builder-expression.ts';
+import { parseExpression, ExpressionOrFactory, isExpressionOrFactory } from './expression-parser.ts';
+import { DynamicReferenceBuilder } from '../dynamic/dynamic-reference-builder.ts';
+import { SelectType, UpdateType } from '../util/column-type.ts';
+import { IdentifierNode } from '../operation-node/identifier-node.ts';
+import { OperationNode } from '../operation-node/operation-node.ts';
+import { Expression } from '../expression/expression.ts';
+import { SimpleReferenceExpressionNode } from '../operation-node/simple-reference-expression-node.ts';
+import { OrderByDirection, isOrderByDirection, parseOrderBy } from './order-by-parser.ts';
+import { JSONOperatorWith$, OperatorNode, isJSONOperator } from '../operation-node/operator-node.ts';
+import { JSONReferenceNode } from '../operation-node/json-reference-node.ts';
+import { JSONOperatorChainNode } from '../operation-node/json-operator-chain-node.ts';
+import { JSONPathNode } from '../operation-node/json-path-node.ts';
+import { ExtractTypeFromStringSelectExpression } from './select-parser.ts';
 import * as exp from 'constants';
 
 export type AnyReference<DB, TB extends keyof DB> =

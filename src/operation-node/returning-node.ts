@@ -1,6 +1,6 @@
-import { freeze } from '../util/object-utils.js'
-import { OperationNode } from './operation-node.js'
-import { SelectionNode } from './selection-node.js'
+import { freeze } from '../util/object-utils.ts'
+import { OperationNode } from './operation-node.ts'
+import { SelectionNode } from './selection-node.ts'
 
 export interface ReturningNode extends OperationNode {
   readonly kind: 'ReturningNode'

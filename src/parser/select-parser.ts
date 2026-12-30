@@ -1,6 +1,6 @@
-import { isFunction, isReadonlyArray, isString } from '../util/object-utils.js';
-import { AliasedSelectQueryBuilder } from '../query-builder/select-query-builder.js';
-import { SelectionNode } from '../operation-node/selection-node.js';
+import { isFunction, isReadonlyArray, isString } from '../util/object-utils.ts';
+import { AliasedSelectQueryBuilder } from '../query-builder/select-query-builder.ts';
+import { SelectionNode } from '../operation-node/selection-node.ts';
 import {
   AnyAliasedColumnWithTable,
   AnyAliasedPropertyPath,
@@ -12,14 +12,14 @@ import {
   DrainOuterGeneric,
   ExtractColumnType,
   ExtractPropertyPathType,
-} from '../util/type-utils.js';
-import { parseAliasedStringReference, parseStringReference } from './reference-parser.js';
-import { DynamicReferenceBuilder, isDynamicReferenceBuilder } from '../dynamic/dynamic-reference-builder.js';
-import { AliasedExpressionOrFactory, parseAliasedExpression } from './expression-parser.js';
-import { SelectType } from '../util/column-type.js';
-import { parseTable } from './table-parser.js';
-import { AliasedExpression, isExpression } from '../expression/expression.js';
-import { expressionBuilder, ExpressionBuilder } from '../expression/expression-builder.js';
+} from '../util/type-utils.ts';
+import { parseAliasedStringReference, parseStringReference } from './reference-parser.ts';
+import { DynamicReferenceBuilder, isDynamicReferenceBuilder } from '../dynamic/dynamic-reference-builder.ts';
+import { AliasedExpressionOrFactory, parseAliasedExpression } from './expression-parser.ts';
+import { SelectType } from '../util/column-type.ts';
+import { parseTable } from './table-parser.ts';
+import { AliasedExpression, isExpression } from '../expression/expression.ts';
+import { expressionBuilder, ExpressionBuilder } from '../expression/expression-builder.ts';
 
 export type SelectExpression<DB, TB extends keyof DB> =
   | AnyAliasedColumnWithTable<DB, TB>

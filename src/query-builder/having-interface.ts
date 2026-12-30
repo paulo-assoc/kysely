@@ -1,10 +1,10 @@
 import {
   ComparisonOperatorExpression,
   OperandValueExpressionOrList,
-} from '../parser/binary-operation-parser.js'
-import { ExpressionOrFactory } from '../parser/expression-parser.js'
-import { ReferenceExpression } from '../parser/reference-parser.js'
-import { SqlBool } from '../util/type-utils.js'
+} from '../parser/binary-operation-parser.ts'
+import { ExpressionOrFactory } from '../parser/expression-parser.ts'
+import { ReferenceExpression } from '../parser/reference-parser.ts'
+import { SqlBool } from '../util/type-utils.ts'
 
 export interface HavingInterface<DB, TB extends keyof DB> {
   /**

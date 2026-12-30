@@ -1,7 +1,7 @@
-import { RawNode } from '../operation-node/raw-node.js'
-import { freeze } from '../util/object-utils.js'
-import { createQueryId, QueryId } from '../util/query-id.js'
-import { RootOperationNode } from './query-compiler.js'
+import { RawNode } from '../operation-node/raw-node.ts'
+import { freeze } from '../util/object-utils.ts'
+import { createQueryId, QueryId } from '../util/query-id.ts'
+import { RootOperationNode } from './query-compiler.ts'
 
 export interface CompiledQuery<O = unknown> {
   readonly query: RootOperationNode

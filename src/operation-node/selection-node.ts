@@ -1,11 +1,11 @@
-import { freeze } from '../util/object-utils.js';
-import { AliasNode } from './alias-node.js';
-import { OperationNode } from './operation-node.js';
-import { ReferenceNode } from './reference-node.js';
-import { SelectAllNode } from './select-all-node.js';
-import { SelectValueNode } from './select-value-node.js';
-import { SimpleReferenceExpressionNode } from './simple-reference-expression-node.js';
-import { TableNode } from './table-node.js';
+import { freeze } from '../util/object-utils.ts';
+import { AliasNode } from './alias-node.ts';
+import { OperationNode } from './operation-node.ts';
+import { ReferenceNode } from './reference-node.ts';
+import { SelectAllNode } from './select-all-node.ts';
+import { SelectValueNode } from './select-value-node.ts';
+import { SimpleReferenceExpressionNode } from './simple-reference-expression-node.ts';
+import { TableNode } from './table-node.ts';
 
 type SelectionNodeChild = SimpleReferenceExpressionNode | AliasNode | SelectAllNode | ValueSelectionNode; // New node type for 'value' + expression
 

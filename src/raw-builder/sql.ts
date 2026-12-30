@@ -1,13 +1,13 @@
-import { IdentifierNode } from '../operation-node/identifier-node.js'
-import { isOperationNodeSource } from '../operation-node/operation-node-source.js'
-import { OperationNode } from '../operation-node/operation-node.js'
-import { RawNode } from '../operation-node/raw-node.js'
-import { ValueNode } from '../operation-node/value-node.js'
-import { parseStringReference } from '../parser/reference-parser.js'
-import { parseTable } from '../parser/table-parser.js'
-import { parseValueExpression } from '../parser/value-parser.js'
-import { createQueryId } from '../util/query-id.js'
-import { RawBuilder, createRawBuilder } from './raw-builder.js'
+import { IdentifierNode } from '../operation-node/identifier-node.ts'
+import { isOperationNodeSource } from '../operation-node/operation-node-source.ts'
+import { OperationNode } from '../operation-node/operation-node.ts'
+import { RawNode } from '../operation-node/raw-node.ts'
+import { ValueNode } from '../operation-node/value-node.ts'
+import { parseStringReference } from '../parser/reference-parser.ts'
+import { parseTable } from '../parser/table-parser.ts'
+import { parseValueExpression } from '../parser/value-parser.ts'
+import { createQueryId } from '../util/query-id.ts'
+import { RawBuilder, createRawBuilder } from './raw-builder.ts'
 
 export interface Sql {
   /**

@@ -1,6 +1,6 @@
-import { freeze } from '../util/object-utils.js'
-import { OperationNode } from './operation-node.js'
-import { CommonTableExpressionNode } from './common-table-expression-node.js'
+import { freeze } from '../util/object-utils.ts'
+import { OperationNode } from './operation-node.ts'
+import { CommonTableExpressionNode } from './common-table-expression-node.ts'
 
 export type WithNodeParams = Omit<WithNode, 'kind' | 'expressions'>
 

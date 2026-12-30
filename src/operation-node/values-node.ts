@@ -1,7 +1,7 @@
-import { freeze } from '../util/object-utils.js'
-import { OperationNode } from './operation-node.js'
-import { PrimitiveValueListNode } from './primitive-value-list-node.js'
-import { ValueListNode } from './value-list-node.js'
+import { freeze } from '../util/object-utils.ts'
+import { OperationNode } from './operation-node.ts'
+import { PrimitiveValueListNode } from './primitive-value-list-node.ts'
+import { ValueListNode } from './value-list-node.ts'
 
 export type ValuesItemNode = ValueListNode | PrimitiveValueListNode
 

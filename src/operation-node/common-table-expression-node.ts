@@ -1,6 +1,6 @@
-import { freeze } from '../util/object-utils.js'
-import { CommonTableExpressionNameNode } from './common-table-expression-name-node.js'
-import { OperationNode } from './operation-node.js'
+import { freeze } from '../util/object-utils.ts'
+import { CommonTableExpressionNameNode } from './common-table-expression-name-node.ts'
+import { OperationNode } from './operation-node.ts'
 
 type CommonTableExpressionNodeProps = Pick<
   CommonTableExpressionNode,

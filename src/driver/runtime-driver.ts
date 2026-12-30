@@ -1,11 +1,11 @@
-import { CompiledQuery } from '../query-compiler/compiled-query.js'
-import { Log } from '../util/log.js'
-import { performanceNow } from '../util/performance-now.js'
+import { CompiledQuery } from '../query-compiler/compiled-query.ts'
+import { Log } from '../util/log.ts'
+import { performanceNow } from '../util/performance-now.ts'
 import {
   DatabaseConnection,
   FeedResult,
-} from './database-connection.js'
-import { Driver } from './driver.js'
+} from './database-connection.ts'
+import { Driver } from './driver.ts'
 import { FeedOptions } from '@azure/cosmos'
 
 /**

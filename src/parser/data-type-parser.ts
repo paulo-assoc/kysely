@@ -1,11 +1,11 @@
-import { Expression } from '../expression/expression.js'
+import { Expression } from '../expression/expression.ts'
 import {
   ColumnDataType,
   DataTypeNode,
   isColumnDataType,
-} from '../operation-node/data-type-node.js'
-import { isOperationNodeSource } from '../operation-node/operation-node-source.js'
-import { OperationNode } from '../operation-node/operation-node.js'
+} from '../operation-node/data-type-node.ts'
+import { isOperationNodeSource } from '../operation-node/operation-node-source.ts'
+import { OperationNode } from '../operation-node/operation-node.ts'
 
 export type DataTypeExpression = ColumnDataType | Expression<any>
 

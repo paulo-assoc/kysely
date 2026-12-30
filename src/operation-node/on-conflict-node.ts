@@ -1,9 +1,9 @@
-import { freeze } from '../util/object-utils.js'
-import { ColumnNode } from './column-node.js'
-import { ColumnUpdateNode } from './column-update-node.js'
-import { IdentifierNode } from './identifier-node.js'
-import { OperationNode } from './operation-node.js'
-import { WhereNode } from './where-node.js'
+import { freeze } from '../util/object-utils.ts'
+import { ColumnNode } from './column-node.ts'
+import { ColumnUpdateNode } from './column-update-node.ts'
+import { IdentifierNode } from './identifier-node.ts'
+import { OperationNode } from './operation-node.ts'
+import { WhereNode } from './where-node.ts'
 
 export type OnConflictNodeProps = Omit<
   OnConflictNode,

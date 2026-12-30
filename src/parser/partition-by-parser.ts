@@ -1,7 +1,7 @@
-import { DynamicReferenceBuilder } from '../dynamic/dynamic-reference-builder.js';
-import { PartitionByItemNode } from '../operation-node/partition-by-item-node.js';
-import { SimpleReferenceExpressionNode } from '../operation-node/simple-reference-expression-node.js';
-import { parseReferenceExpressionOrList, AnyReference } from './reference-parser.js';
+import { DynamicReferenceBuilder } from '../dynamic/dynamic-reference-builder.ts';
+import { PartitionByItemNode } from '../operation-node/partition-by-item-node.ts';
+import { SimpleReferenceExpressionNode } from '../operation-node/simple-reference-expression-node.ts';
+import { parseReferenceExpressionOrList, AnyReference } from './reference-parser.ts';
 
 export type PartitionByExpression<DB, TB extends keyof DB> = AnyReference<DB, TB> | DynamicReferenceBuilder<any>;
 

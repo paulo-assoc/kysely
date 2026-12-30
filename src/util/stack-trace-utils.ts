@@ -1,4 +1,4 @@
-import { isObject, isString } from './object-utils.js'
+import { isObject, isString } from './object-utils.ts'
 
 export function extendStackTrace(err: unknown, stackError: Error): unknown {
   if (isStackHolder(err) && stackError.stack) {

@@ -1,6 +1,6 @@
-import { freeze } from '../util/object-utils.js'
-import { OperationNode } from './operation-node.js'
-import { GroupByItemNode } from './group-by-item-node.js'
+import { freeze } from '../util/object-utils.ts'
+import { OperationNode } from './operation-node.ts'
+import { GroupByItemNode } from './group-by-item-node.ts'
 
 export interface GroupByNode extends OperationNode {
   readonly kind: 'GroupByNode'

@@ -1,23 +1,23 @@
-import { SelectQueryNode } from './operation-node/select-query-node.js'
+import { SelectQueryNode } from './operation-node/select-query-node.ts'
 import {
   SelectArg,
   SelectCallback,
   SelectExpression,
   Selection,
   parseSelectArg,
-} from './parser/select-parser.js'
-import { SelectFrom } from './parser/select-from-parser.js'
+} from './parser/select-parser.ts'
+import { SelectFrom } from './parser/select-from-parser.ts'
 import {
   TableExpressionOrList,
   parseTableExpressionOrList,
-} from './parser/table-parser.js'
+} from './parser/table-parser.ts'
 import {
   SelectQueryBuilder,
   createSelectQueryBuilder,
-} from './query-builder/select-query-builder.js'
-import { QueryExecutor } from './query-executor/query-executor.js'
-import { freeze } from './util/object-utils.js'
-import { createQueryId } from './util/query-id.js'
+} from './query-builder/select-query-builder.ts'
+import { QueryExecutor } from './query-executor/query-executor.ts'
+import { freeze } from './util/object-utils.ts'
+import { createQueryId } from './util/query-id.ts'
 
 /**
  * Creates type-safe Cosmos DB for NoSQL SELECT queries.
@@ -69,7 +69,7 @@ export class QueryCreator<DB> {
   }
 }
 
-import type { CallbackSelection } from './parser/select-parser.js'
+import type { CallbackSelection } from './parser/select-parser.ts'
 
 export interface QueryCreatorProps {
   readonly executor: QueryExecutor

@@ -1,17 +1,17 @@
-import { Dialect } from './dialect/dialect.js'
-import { DefaultConnectionProvider } from './driver/default-connection-provider.js'
-import { RuntimeDriver } from './driver/runtime-driver.js'
-import { KyselyPlugin } from './plugin/kysely-plugin.js'
-import { QueryCreator, QueryCreatorProps } from './query-creator.js'
+import { Dialect } from './dialect/dialect.ts'
+import { DefaultConnectionProvider } from './driver/default-connection-provider.ts'
+import { RuntimeDriver } from './driver/runtime-driver.ts'
+import { KyselyPlugin } from './plugin/kysely-plugin.ts'
+import { QueryCreator, QueryCreatorProps } from './query-creator.ts'
 import {
   createFunctionModule,
   FunctionModule,
-} from './query-builder/function-module.js'
-import { DynamicModule } from './dynamic/dynamic.js'
-import { DefaultQueryExecutor } from './query-executor/default-query-executor.js'
-import { QueryExecutor } from './query-executor/query-executor.js'
-import { QueryExecutorProvider } from './query-executor/query-executor-provider.js'
-import { Log, LogConfig } from './util/log.js'
+} from './query-builder/function-module.ts'
+import { DynamicModule } from './dynamic/dynamic.ts'
+import { DefaultQueryExecutor } from './query-executor/default-query-executor.ts'
+import { QueryExecutor } from './query-executor/query-executor.ts'
+import { QueryExecutorProvider } from './query-executor/query-executor-provider.ts'
+import { Log, LogConfig } from './util/log.ts'
 
 /**
  * Type-safe query builder for Azure Cosmos DB for NoSQL.

@@ -1,16 +1,16 @@
-import { JoinNode } from '../operation-node/join-node.js'
-import { OperationNodeSource } from '../operation-node/operation-node-source.js'
-import { RawNode } from '../operation-node/raw-node.js'
+import { JoinNode } from '../operation-node/join-node.ts'
+import { OperationNodeSource } from '../operation-node/operation-node-source.ts'
+import { RawNode } from '../operation-node/raw-node.ts'
 import {
   ComparisonOperatorExpression,
   OperandValueExpressionOrList,
   parseValueBinaryOperationOrExpression,
   parseReferentialBinaryOperation,
-} from '../parser/binary-operation-parser.js'
-import { ExpressionOrFactory } from '../parser/expression-parser.js'
-import { ReferenceExpression } from '../parser/reference-parser.js'
-import { freeze } from '../util/object-utils.js'
-import { SqlBool } from '../util/type-utils.js'
+} from '../parser/binary-operation-parser.ts'
+import { ExpressionOrFactory } from '../parser/expression-parser.ts'
+import { ReferenceExpression } from '../parser/reference-parser.ts'
+import { freeze } from '../util/object-utils.ts'
+import { SqlBool } from '../util/type-utils.ts'
 
 export class JoinBuilder<DB, TB extends keyof DB>
   implements OperationNodeSource

@@ -1,4 +1,4 @@
-import { ColumnNode } from './column-node.js'
-import { ReferenceNode } from './reference-node.js'
+import { ColumnNode } from './column-node.ts'
+import { ReferenceNode } from './reference-node.ts'
 
 export type SimpleReferenceExpressionNode = ColumnNode | ReferenceNode

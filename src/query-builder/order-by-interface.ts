@@ -1,5 +1,5 @@
-import { Expression } from '../expression/expression.js';
-import { OrderByExpression, DirectedOrderByStringReference, OrderByModifiers } from '../parser/order-by-parser.js';
+import { Expression } from '../expression/expression.ts';
+import { OrderByExpression, DirectedOrderByStringReference, OrderByModifiers } from '../parser/order-by-parser.ts';
 
 export interface OrderByInterface<DB, TB extends keyof DB, O> {
   /**

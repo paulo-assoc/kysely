@@ -1,20 +1,20 @@
-import { Expression } from '../expression/expression.js'
-import { OperationNodeSource } from '../operation-node/operation-node-source.js'
-import { OverNode } from '../operation-node/over-node.js'
-import { QueryNode } from '../operation-node/query-node.js'
+import { Expression } from '../expression/expression.ts'
+import { OperationNodeSource } from '../operation-node/operation-node-source.ts'
+import { OverNode } from '../operation-node/over-node.ts'
+import { QueryNode } from '../operation-node/query-node.ts'
 import {
   DirectedOrderByStringReference,
   OrderByExpression,
   OrderByModifiers,
   parseOrderBy,
-} from '../parser/order-by-parser.js'
+} from '../parser/order-by-parser.ts'
 import {
   parsePartitionBy,
   PartitionByExpression,
   PartitionByExpressionOrList,
-} from '../parser/partition-by-parser.js'
-import { freeze } from '../util/object-utils.js'
-import { OrderByInterface } from './order-by-interface.js'
+} from '../parser/partition-by-parser.ts'
+import { freeze } from '../util/object-utils.ts'
+import { OrderByInterface } from './order-by-interface.ts'
 
 export class OverBuilder<DB, TB extends keyof DB>
   implements OrderByInterface<DB, TB, {}>, OperationNodeSource

@@ -1,14 +1,14 @@
-import type { SelectQueryBuilder } from '../query-builder/select-query-builder.js'
+import type { SelectQueryBuilder } from '../query-builder/select-query-builder.ts'
 import type {
   ExtractPropertyPathType,
   ShallowRecord,
-} from '../util/type-utils.js'
+} from '../util/type-utils.ts'
 import type {
   ExtractTableAlias,
   From,
   FromTables,
   TableExpressionOrList,
-} from './table-parser.js'
+} from './table-parser.ts'
 
 export type SelectFrom<
   DB,

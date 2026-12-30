@@ -1,5 +1,5 @@
-import { freeze } from '../util/object-utils.js'
-import { OperationNode } from './operation-node.js'
+import { freeze } from '../util/object-utils.ts'
+import { OperationNode } from './operation-node.ts'
 
 export interface OrActionNode extends OperationNode {
   readonly kind: 'OrActionNode'

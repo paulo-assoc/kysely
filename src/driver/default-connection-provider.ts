@@ -1,6 +1,6 @@
-import { DatabaseConnection } from './database-connection.js'
-import { ConnectionProvider } from './connection-provider.js'
-import { Driver } from './driver.js'
+import { DatabaseConnection } from './database-connection.ts'
+import { ConnectionProvider } from './connection-provider.ts'
+import { Driver } from './driver.ts'
 
 export class DefaultConnectionProvider implements ConnectionProvider {
   readonly #driver: Driver

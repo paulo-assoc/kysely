@@ -1,31 +1,31 @@
-import { freeze } from '../util/object-utils.js'
-import { AggregateFunctionNode } from '../operation-node/aggregate-function-node.js'
-import { AliasNode } from '../operation-node/alias-node.js'
-import { IdentifierNode } from '../operation-node/identifier-node.js'
-import { OverBuilder } from './over-builder.js'
-import { createOverBuilder } from '../parser/parse-utils.js'
+import { freeze } from '../util/object-utils.ts'
+import { AggregateFunctionNode } from '../operation-node/aggregate-function-node.ts'
+import { AliasNode } from '../operation-node/alias-node.ts'
+import { IdentifierNode } from '../operation-node/identifier-node.ts'
+import { OverBuilder } from './over-builder.ts'
+import { createOverBuilder } from '../parser/parse-utils.ts'
 import {
   AliasableExpression,
   AliasedExpression,
   Expression,
-} from '../expression/expression.js'
-import { ReferenceExpression } from '../parser/reference-parser.js'
+} from '../expression/expression.ts'
+import { ReferenceExpression } from '../parser/reference-parser.ts'
 import {
   ComparisonOperatorExpression,
   OperandValueExpressionOrList,
   parseReferentialBinaryOperation,
   parseValueBinaryOperationOrExpression,
-} from '../parser/binary-operation-parser.js'
-import { SqlBool } from '../util/type-utils.js'
-import { ExpressionOrFactory } from '../parser/expression-parser.js'
+} from '../parser/binary-operation-parser.ts'
+import { SqlBool } from '../util/type-utils.ts'
+import { ExpressionOrFactory } from '../parser/expression-parser.ts'
 import {
   DirectedOrderByStringReference,
   OrderByExpression,
   OrderByModifiers,
   parseOrderBy,
-} from '../parser/order-by-parser.js'
-import { OrderByInterface } from './order-by-interface.js'
-import { QueryNode } from '../operation-node/query-node.js'
+} from '../parser/order-by-parser.ts'
+import { OrderByInterface } from './order-by-interface.ts'
+import { QueryNode } from '../operation-node/query-node.ts'
 
 export class AggregateFunctionBuilder<DB, TB extends keyof DB, O = unknown>
   implements OrderByInterface<DB, TB, {}>, AliasableExpression<O>

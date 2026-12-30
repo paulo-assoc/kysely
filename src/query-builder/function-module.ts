@@ -1,14 +1,14 @@
-import { ExpressionWrapper } from '../expression/expression-wrapper.js';
-import { Expression } from '../expression/expression.js';
-import { AggregateFunctionNode } from '../operation-node/aggregate-function-node.js';
-import { FunctionNode } from '../operation-node/function-node.js';
+import { ExpressionWrapper } from '../expression/expression-wrapper.ts';
+import { Expression } from '../expression/expression.ts';
+import { AggregateFunctionNode } from '../operation-node/aggregate-function-node.ts';
+import { FunctionNode } from '../operation-node/function-node.ts';
 // import {
 //   ExtractTypeFromCoalesce1,
 //   ExtractTypeFromCoalesce3,
 //   ExtractTypeFromCoalesce2,
 //   ExtractTypeFromCoalesce4,
 //   ExtractTypeFromCoalesce5,
-// } from '../parser/coalesce-parser.js'
+// } from '../parser/coalesce-parser.ts'
 import {
   ExtractTypeFromReferenceExpression,
   ReferenceExpression,
@@ -17,18 +17,18 @@ import {
   parseReferenceExpressionOrList,
   ExtractTypeFromStringReference,
   parseReferenceExpression,
-} from '../parser/reference-parser.js';
-import { parseSelectAll } from '../parser/select-parser.js';
-// import { KyselyTypeError } from '../util/type-error.js'
-import { ExtractArrayItemTypeWithTable, IsNever, DateTime } from '../util/type-utils.js';
-import { AggregateFunctionBuilder } from './aggregate-function-builder.js';
-import { SelectQueryBuilderExpression } from '../query-builder/select-query-builder-expression.js';
-import { isNull, isString, isTemporalInstant, serializeTemporalInstant } from '../util/object-utils.js';
-import { parseTable } from '../parser/table-parser.js';
-import { Selectable } from '../util/column-type.js';
-import { sql } from '../raw-builder/sql.js';
+} from '../parser/reference-parser.ts';
+import { parseSelectAll } from '../parser/select-parser.ts';
+// import { KyselyTypeError } from '../util/type-error.ts'
+import { ExtractArrayItemTypeWithTable, IsNever, DateTime } from '../util/type-utils.ts';
+import { AggregateFunctionBuilder } from './aggregate-function-builder.ts';
+import { SelectQueryBuilderExpression } from '../query-builder/select-query-builder-expression.ts';
+import { isNull, isString, isTemporalInstant, serializeTemporalInstant } from '../util/object-utils.ts';
+import { parseTable } from '../parser/table-parser.ts';
+import { Selectable } from '../util/column-type.ts';
+import { sql } from '../raw-builder/sql.ts';
 import type { GeoJsonObject, MultiPolygon, Polygon } from 'geojson';
-import { StringReference, ArrayReference, MatchingObjectReference } from '../index.js';
+import { StringReference, ArrayReference, MatchingObjectReference } from '../index.ts';
 
 /**
  * Helpers for type safe SQL function calls.

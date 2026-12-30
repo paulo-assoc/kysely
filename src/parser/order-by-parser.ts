@@ -1,12 +1,12 @@
-import { DynamicReferenceBuilder, isDynamicReferenceBuilder } from '../dynamic/dynamic-reference-builder.js';
-import { Expression, isExpression } from '../expression/expression.js';
-import { OperationNode } from '../operation-node/operation-node.js';
-import { OrderByItemNode } from '../operation-node/order-by-item-node.js';
-import { RawNode } from '../operation-node/raw-node.js';
-import { OrderByItemBuilder } from '../query-builder/order-by-item-builder.js';
-import { logOnce } from '../util/log-once.js';
-import { ExpressionOrFactory, isExpressionOrFactory, parseExpression } from './expression-parser.js';
-import { ReferenceExpression, AnyReference, parseStringReference } from './reference-parser.js';
+import { DynamicReferenceBuilder, isDynamicReferenceBuilder } from '../dynamic/dynamic-reference-builder.ts';
+import { Expression, isExpression } from '../expression/expression.ts';
+import { OperationNode } from '../operation-node/operation-node.ts';
+import { OrderByItemNode } from '../operation-node/order-by-item-node.ts';
+import { RawNode } from '../operation-node/raw-node.ts';
+import { OrderByItemBuilder } from '../query-builder/order-by-item-builder.ts';
+import { logOnce } from '../util/log-once.ts';
+import { ExpressionOrFactory, isExpressionOrFactory, parseExpression } from './expression-parser.ts';
+import { ReferenceExpression, AnyReference, parseStringReference } from './reference-parser.ts';
 
 export type OrderByExpression<DB, TB extends keyof DB, O> =
   | AnyReference<DB, TB>

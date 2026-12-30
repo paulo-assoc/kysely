@@ -1,5 +1,5 @@
-import { TopModifier, TopNode } from '../operation-node/top-node.js'
-import { isBigInt, isNumber, isUndefined } from '../util/object-utils.js'
+import { TopModifier, TopNode } from '../operation-node/top-node.ts'
+import { isBigInt, isNumber, isUndefined } from '../util/object-utils.ts'
 
 export function parseTop(
   expression: number | bigint,

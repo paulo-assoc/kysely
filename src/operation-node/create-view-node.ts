@@ -1,9 +1,9 @@
-import { freeze } from '../util/object-utils.js'
-import { ColumnNode } from './column-node.js'
-import { OperationNode } from './operation-node.js'
-import { RawNode } from './raw-node.js'
-import { SchemableIdentifierNode } from './schemable-identifier-node.js'
-import { SelectQueryNode } from './select-query-node.js'
+import { freeze } from '../util/object-utils.ts'
+import { ColumnNode } from './column-node.ts'
+import { OperationNode } from './operation-node.ts'
+import { RawNode } from './raw-node.ts'
+import { SchemableIdentifierNode } from './schemable-identifier-node.ts'
+import { SelectQueryNode } from './select-query-node.ts'
 
 export type CreateViewNodeParams = Omit<
   Partial<CreateViewNode>,

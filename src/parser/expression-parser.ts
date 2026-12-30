@@ -3,16 +3,16 @@ import {
   Expression,
   isAliasedExpression,
   isExpression,
-} from '../expression/expression.js'
-import { AliasNode } from '../operation-node/alias-node.js'
-import { isOperationNodeSource } from '../operation-node/operation-node-source.js'
-import { OperationNode } from '../operation-node/operation-node.js'
+} from '../expression/expression.ts'
+import { AliasNode } from '../operation-node/alias-node.ts'
+import { isOperationNodeSource } from '../operation-node/operation-node-source.ts'
+import { OperationNode } from '../operation-node/operation-node.ts'
 import {
   expressionBuilder,
   ExpressionBuilder,
-} from '../expression/expression-builder.js'
-import { SelectQueryBuilderExpression } from '../query-builder/select-query-builder-expression.js'
-import { isFunction } from '../util/object-utils.js'
+} from '../expression/expression-builder.ts'
+import { SelectQueryBuilderExpression } from '../query-builder/select-query-builder-expression.ts'
+import { isFunction } from '../util/object-utils.ts'
 
 /**
  * Like `Expression<V>` but also accepts a select query with an output

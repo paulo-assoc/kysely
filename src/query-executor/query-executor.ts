@@ -1,9 +1,9 @@
-import { ConnectionProvider } from '../driver/connection-provider.js'
-import { FeedResult, QueryResult } from '../driver/database-connection.js'
-import { CompiledQuery } from '../query-compiler/compiled-query.js'
-import { RootOperationNode } from '../query-compiler/query-compiler.js'
-import { KyselyPlugin } from '../plugin/kysely-plugin.js'
-import { QueryId } from '../util/query-id.js'
+import { ConnectionProvider } from '../driver/connection-provider.ts'
+import { FeedResult, QueryResult } from '../driver/database-connection.ts'
+import { CompiledQuery } from '../query-compiler/compiled-query.ts'
+import { RootOperationNode } from '../query-compiler/query-compiler.ts'
+import { KyselyPlugin } from '../plugin/kysely-plugin.ts'
+import { QueryId } from '../util/query-id.ts'
 import { FeedOptions } from '@azure/cosmos'
 
 /**

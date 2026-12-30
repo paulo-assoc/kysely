@@ -1,6 +1,6 @@
-import { freeze } from '../util/object-utils.js'
-import { OperationNode } from './operation-node.js'
-import { SimpleReferenceExpressionNode } from './simple-reference-expression-node.js'
+import { freeze } from '../util/object-utils.ts'
+import { OperationNode } from './operation-node.ts'
+import { SimpleReferenceExpressionNode } from './simple-reference-expression-node.ts'
 
 export interface PartitionByItemNode extends OperationNode {
   readonly kind: 'PartitionByItemNode'

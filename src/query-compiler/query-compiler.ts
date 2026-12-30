@@ -1,7 +1,7 @@
-import { RawNode } from '../operation-node/raw-node.js'
-import { SelectQueryNode } from '../operation-node/select-query-node.js'
-import { QueryId } from '../util/query-id.js'
-import { CompiledQuery } from './compiled-query.js'
+import { RawNode } from '../operation-node/raw-node.ts'
+import { SelectQueryNode } from '../operation-node/select-query-node.ts'
+import { QueryId } from '../util/query-id.ts'
+import { CompiledQuery } from './compiled-query.ts'
 
 export type RootOperationNode = SelectQueryNode | RawNode
 

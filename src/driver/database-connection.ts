@@ -1,5 +1,5 @@
 import type { FeedOptions } from '@azure/cosmos'
-import { CompiledQuery } from '../query-compiler/compiled-query.js'
+import { CompiledQuery } from '../query-compiler/compiled-query.ts'
 
 /**
  * A single connection to the database engine.

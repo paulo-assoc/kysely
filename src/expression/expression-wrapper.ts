@@ -1,24 +1,24 @@
-import { AliasNode } from '../operation-node/alias-node.js'
-import { AndNode } from '../operation-node/and-node.js'
-import { IdentifierNode } from '../operation-node/identifier-node.js'
-import { isOperationNodeSource } from '../operation-node/operation-node-source.js'
-import { OperationNode } from '../operation-node/operation-node.js'
-import { OrNode } from '../operation-node/or-node.js'
-import { ParensNode } from '../operation-node/parens-node.js'
+import { AliasNode } from '../operation-node/alias-node.ts'
+import { AndNode } from '../operation-node/and-node.ts'
+import { IdentifierNode } from '../operation-node/identifier-node.ts'
+import { isOperationNodeSource } from '../operation-node/operation-node-source.ts'
+import { OperationNode } from '../operation-node/operation-node.ts'
+import { OrNode } from '../operation-node/or-node.ts'
+import { ParensNode } from '../operation-node/parens-node.ts'
 import {
   ComparisonOperatorExpression,
   OperandValueExpressionOrList,
   parseValueBinaryOperationOrExpression,
-} from '../parser/binary-operation-parser.js'
-import { OperandExpression } from '../parser/expression-parser.js'
-import { ReferenceExpression } from '../parser/reference-parser.js'
-import { KyselyTypeError } from '../util/type-error.js'
-import { SqlBool } from '../util/type-utils.js'
+} from '../parser/binary-operation-parser.ts'
+import { OperandExpression } from '../parser/expression-parser.ts'
+import { ReferenceExpression } from '../parser/reference-parser.ts'
+import { KyselyTypeError } from '../util/type-error.ts'
+import { SqlBool } from '../util/type-utils.ts'
 import {
   AliasableExpression,
   AliasedExpression,
   Expression,
-} from './expression.js'
+} from './expression.ts'
 
 export class ExpressionWrapper<DB, TB extends keyof DB, T>
   implements AliasableExpression<T>

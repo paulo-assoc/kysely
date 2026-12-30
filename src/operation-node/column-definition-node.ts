@@ -1,10 +1,10 @@
-import { freeze } from '../util/object-utils.js'
-import { CheckConstraintNode } from './check-constraint-node.js'
-import { ColumnNode } from './column-node.js'
-import { DefaultValueNode } from './default-value-node.js'
-import { GeneratedNode } from './generated-node.js'
-import { OperationNode } from './operation-node.js'
-import { ReferencesNode } from './references-node.js'
+import { freeze } from '../util/object-utils.ts'
+import { CheckConstraintNode } from './check-constraint-node.ts'
+import { ColumnNode } from './column-node.ts'
+import { DefaultValueNode } from './default-value-node.ts'
+import { GeneratedNode } from './generated-node.ts'
+import { OperationNode } from './operation-node.ts'
+import { ReferencesNode } from './references-node.ts'
 
 export type ColumnDefinitionNodeProps = Omit<
   Partial<ColumnDefinitionNode>,

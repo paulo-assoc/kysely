@@ -1,6 +1,6 @@
-import { freeze } from '../util/object-utils.js'
-import { OnNode } from './on-node.js'
-import { OperationNode } from './operation-node.js'
+import { freeze } from '../util/object-utils.ts'
+import { OnNode } from './on-node.ts'
+import { OperationNode } from './operation-node.ts'
 
 export type JoinType =
   | 'InnerJoin'

@@ -1,9 +1,9 @@
-import { freeze } from '../util/object-utils.js'
-import { OperationNode } from './operation-node.js'
-import { OverNode } from './over-node.js'
-import { WhereNode } from './where-node.js'
-import { OrderByNode } from './order-by-node.js'
-import { OrderByItemNode } from './order-by-item-node.js'
+import { freeze } from '../util/object-utils.ts'
+import { OperationNode } from './operation-node.ts'
+import { OverNode } from './over-node.ts'
+import { WhereNode } from './where-node.ts'
+import { OrderByNode } from './order-by-node.ts'
+import { OrderByItemNode } from './order-by-item-node.ts'
 
 export interface AggregateFunctionNode extends OperationNode {
   readonly kind: 'AggregateFunctionNode'

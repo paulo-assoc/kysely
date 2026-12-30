@@ -1,6 +1,6 @@
-import { freeze } from '../util/object-utils.js'
-import { CollateNode } from './collate-node.js'
-import { OperationNode } from './operation-node.js'
+import { freeze } from '../util/object-utils.ts'
+import { CollateNode } from './collate-node.ts'
+import { OperationNode } from './operation-node.ts'
 
 export type OrderByItemNodeProps = Omit<OrderByItemNode, 'kind' | 'orderBy'>
 

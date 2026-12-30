@@ -1,8 +1,8 @@
-import { freeze } from '../util/object-utils.js'
-import { JSONOperatorChainNode } from './json-operator-chain-node.js'
-import { JSONPathNode } from './json-path-node.js'
-import { OperationNode } from './operation-node.js'
-import { ReferenceNode } from './reference-node.js'
+import { freeze } from '../util/object-utils.ts'
+import { JSONOperatorChainNode } from './json-operator-chain-node.ts'
+import { JSONPathNode } from './json-path-node.ts'
+import { OperationNode } from './operation-node.ts'
+import { ReferenceNode } from './reference-node.ts'
 
 export interface JSONReferenceNode extends OperationNode {
   readonly kind: 'JSONReferenceNode'

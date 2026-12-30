@@ -1,20 +1,20 @@
-import { PrimitiveValueListNode } from '../operation-node/primitive-value-list-node.js'
-import { ValueListNode } from '../operation-node/value-list-node.js'
-import { ValueNode } from '../operation-node/value-node.js'
+import { PrimitiveValueListNode } from '../operation-node/primitive-value-list-node.ts'
+import { ValueListNode } from '../operation-node/value-list-node.ts'
+import { ValueNode } from '../operation-node/value-node.ts'
 import {
   isBoolean,
   isNull,
   isNumber,
   isReadonlyArray,
-} from '../util/object-utils.js'
+} from '../util/object-utils.ts'
 import {
   parseExpression,
   ExpressionOrFactory,
   isExpressionOrFactory,
-} from './expression-parser.js'
-import { OperationNode } from '../operation-node/operation-node.js'
-import { Expression } from '../expression/expression.js'
-import { SelectQueryBuilderExpression } from '../query-builder/select-query-builder-expression.js'
+} from './expression-parser.ts'
+import { OperationNode } from '../operation-node/operation-node.ts'
+import { Expression } from '../expression/expression.ts'
+import { SelectQueryBuilderExpression } from '../query-builder/select-query-builder-expression.ts'
 
 export type ValueExpression<DB, TB extends keyof DB, V> =
   | V

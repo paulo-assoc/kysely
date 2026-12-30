@@ -1,9 +1,9 @@
-import { freeze } from '../util/object-utils.js'
-import { IdentifierNode } from './identifier-node.js'
-import { OperationNode } from './operation-node.js'
-import { RawNode } from './raw-node.js'
-import { TableNode } from './table-node.js'
-import { WhereNode } from './where-node.js'
+import { freeze } from '../util/object-utils.ts'
+import { IdentifierNode } from './identifier-node.ts'
+import { OperationNode } from './operation-node.ts'
+import { RawNode } from './raw-node.ts'
+import { TableNode } from './table-node.ts'
+import { WhereNode } from './where-node.ts'
 
 export type CreateIndexNodeProps = Omit<CreateIndexNode, 'kind' | 'name'>
 export type IndexType = 'btree' | 'hash' | 'gist' | 'gin'

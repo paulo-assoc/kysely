@@ -1,4 +1,4 @@
-import { SchemableIdentifierNode } from '../operation-node/schemable-identifier-node.js'
+import { SchemableIdentifierNode } from '../operation-node/schemable-identifier-node.ts'
 
 export function parseSchemableIdentifier(id: string): SchemableIdentifierNode {
   const SCHEMA_SEPARATOR = '.'

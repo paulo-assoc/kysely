@@ -1,4 +1,4 @@
-import { QueryNode } from '../operation-node/query-node.js'
+import { QueryNode } from '../operation-node/query-node.ts'
 
 export type NoResultErrorConstructor = new (node: QueryNode) => Error
 

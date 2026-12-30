@@ -1,6 +1,6 @@
-import { CompiledQuery } from '../query-compiler/compiled-query.js'
-import { freeze, isFunction } from './object-utils.js'
-import { ArrayItemType } from './type-utils.js'
+import { CompiledQuery } from '../query-compiler/compiled-query.ts'
+import { freeze, isFunction } from './object-utils.ts'
+import { ArrayItemType } from './type-utils.ts'
 
 export const LOG_LEVELS = freeze(['query', 'error'] as const)
 

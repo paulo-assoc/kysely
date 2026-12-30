@@ -1,19 +1,19 @@
-import { AliasNode } from '../operation-node/alias-node.js'
-import { RawNode } from '../operation-node/raw-node.js'
-import { CompiledQuery } from '../query-compiler/compiled-query.js'
-import { QueryExecutor } from '../query-executor/query-executor.js'
-import { freeze } from '../util/object-utils.js'
-import { KyselyPlugin } from '../plugin/kysely-plugin.js'
-import { NOOP_QUERY_EXECUTOR } from '../query-executor/noop-query-executor.js'
-import { QueryExecutorProvider } from '../query-executor/query-executor-provider.js'
-import { QueryId } from '../util/query-id.js'
-import { IdentifierNode } from '../operation-node/identifier-node.js'
+import { AliasNode } from '../operation-node/alias-node.ts'
+import { RawNode } from '../operation-node/raw-node.ts'
+import { CompiledQuery } from '../query-compiler/compiled-query.ts'
+import { QueryExecutor } from '../query-executor/query-executor.ts'
+import { freeze } from '../util/object-utils.ts'
+import { KyselyPlugin } from '../plugin/kysely-plugin.ts'
+import { NOOP_QUERY_EXECUTOR } from '../query-executor/noop-query-executor.ts'
+import { QueryExecutorProvider } from '../query-executor/query-executor-provider.ts'
+import { QueryId } from '../util/query-id.ts'
+import { IdentifierNode } from '../operation-node/identifier-node.ts'
 import {
   AliasableExpression,
   AliasedExpression,
   Expression,
-} from '../expression/expression.js'
-import { isOperationNodeSource } from '../operation-node/operation-node-source.js'
+} from '../expression/expression.ts'
+import { isOperationNodeSource } from '../operation-node/operation-node-source.ts'
 
 /**
  * An instance of this class can be used to create raw SQL snippets or queries.

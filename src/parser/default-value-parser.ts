@@ -1,7 +1,7 @@
-import { Expression } from '../expression/expression.js'
-import { isOperationNodeSource } from '../operation-node/operation-node-source.js'
-import { OperationNode } from '../operation-node/operation-node.js'
-import { ValueNode } from '../operation-node/value-node.js'
+import { Expression } from '../expression/expression.ts'
+import { isOperationNodeSource } from '../operation-node/operation-node-source.ts'
+import { OperationNode } from '../operation-node/operation-node.ts'
+import { ValueNode } from '../operation-node/value-node.ts'
 
 export type DefaultValueExpression = unknown | Expression<unknown>
 

@@ -1,14 +1,14 @@
-import { freeze } from '../util/object-utils.js'
-import { JoinNode } from './join-node.js'
-import { OperationNode } from './operation-node.js'
-import { OrderByItemNode } from './order-by-item-node.js'
+import { freeze } from '../util/object-utils.ts'
+import { JoinNode } from './join-node.ts'
+import { OperationNode } from './operation-node.ts'
+import { OrderByItemNode } from './order-by-item-node.ts'
 import {
   OrderByNode,
   OrderByRankNode,
-} from './order-by-node.js'
-import { SelectQueryNode } from './select-query-node.js'
-import { TopNode } from './top-node.js'
-import { WhereNode } from './where-node.js'
+} from './order-by-node.ts'
+import { SelectQueryNode } from './select-query-node.ts'
+import { TopNode } from './top-node.ts'
+import { WhereNode } from './where-node.ts'
 
 export type QueryNode = SelectQueryNode
 

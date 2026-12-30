@@ -1,4 +1,4 @@
-import { QueryExecutor } from './query-executor.js'
+import { QueryExecutor } from './query-executor.ts'
 
 /**
  * @internal

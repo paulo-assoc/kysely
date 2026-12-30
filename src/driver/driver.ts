@@ -1,4 +1,4 @@
-import { DatabaseConnection } from './database-connection.js'
+import { DatabaseConnection } from './database-connection.ts'
 
 /**
  * A Driver creates and releases {@link DatabaseConnection | database connections}

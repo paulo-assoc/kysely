@@ -1,7 +1,7 @@
-import { freeze } from '../util/object-utils.js'
-import { AndNode } from './and-node.js'
-import { OperationNode } from './operation-node.js'
-import { OrNode } from './or-node.js'
+import { freeze } from '../util/object-utils.ts'
+import { AndNode } from './and-node.ts'
+import { OperationNode } from './operation-node.ts'
+import { OrNode } from './or-node.ts'
 
 export interface WhereNode extends OperationNode {
   readonly kind: 'WhereNode'

@@ -1,5 +1,5 @@
-import { Driver } from '../driver/driver.js'
-import { QueryCompiler } from '../query-compiler/query-compiler.js'
+import { Driver } from '../driver/driver.ts'
+import { QueryCompiler } from '../query-compiler/query-compiler.ts'
 
 /**
  * A Dialect is the glue between Kysely and the underlying database engine.

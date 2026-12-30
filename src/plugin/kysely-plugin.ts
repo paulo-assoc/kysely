@@ -1,7 +1,7 @@
-import { FeedResult } from '../driver/database-connection.js'
-import { RootOperationNode } from '../query-compiler/query-compiler.js'
-import { QueryId } from '../util/query-id.js'
-import { UnknownRow } from '../util/type-utils.js'
+import { FeedResult } from '../driver/database-connection.ts'
+import { RootOperationNode } from '../query-compiler/query-compiler.ts'
+import { QueryId } from '../util/query-id.ts'
+import { UnknownRow } from '../util/type-utils.ts'
 
 export interface KyselyPlugin {
   /**

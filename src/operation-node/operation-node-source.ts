@@ -1,5 +1,5 @@
-import { isFunction, isObject } from '../util/object-utils.js'
-import { OperationNode } from './operation-node.js'
+import { isFunction, isObject } from '../util/object-utils.ts'
+import { OperationNode } from './operation-node.ts'
 
 export interface OperationNodeSource {
   toOperationNode(): OperationNode

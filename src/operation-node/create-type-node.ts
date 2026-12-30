@@ -1,8 +1,8 @@
-import { freeze } from '../util/object-utils.js'
-import { OperationNode } from './operation-node.js'
-import { SchemableIdentifierNode } from './schemable-identifier-node.js'
-import { ValueListNode } from './value-list-node.js'
-import { ValueNode } from './value-node.js'
+import { freeze } from '../util/object-utils.ts'
+import { OperationNode } from './operation-node.ts'
+import { SchemableIdentifierNode } from './schemable-identifier-node.ts'
+import { ValueListNode } from './value-list-node.ts'
+import { ValueNode } from './value-node.ts'
 
 export type CreateTypeNodeParams = Omit<Partial<CreateTypeNode>, 'kind'>
 

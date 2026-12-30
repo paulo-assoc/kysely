@@ -1,13 +1,13 @@
-import { GroupByItemNode } from '../operation-node/group-by-item-node.js'
+import { GroupByItemNode } from '../operation-node/group-by-item-node.ts'
 import {
   expressionBuilder,
   ExpressionBuilder,
-} from '../expression/expression-builder.js'
-import { isFunction } from '../util/object-utils.js'
+} from '../expression/expression-builder.ts'
+import { isFunction } from '../util/object-utils.ts'
 import {
   parseReferenceExpressionOrList,
   ReferenceExpression,
-} from './reference-parser.js'
+} from './reference-parser.ts'
 
 export type GroupByExpression<DB, TB extends keyof DB, O> =
   | ReferenceExpression<DB, TB>

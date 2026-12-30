@@ -1,20 +1,20 @@
-import { isReadonlyArray, isString } from '../util/object-utils.js'
-import { AliasNode } from '../operation-node/alias-node.js'
-import { TableNode } from '../operation-node/table-node.js'
+import { isReadonlyArray, isString } from '../util/object-utils.ts'
+import { AliasNode } from '../operation-node/alias-node.ts'
+import { TableNode } from '../operation-node/table-node.ts'
 import {
   AliasedExpressionOrFactory,
   parseAliasedExpression,
-} from './expression-parser.js'
-import { IdentifierNode } from '../operation-node/identifier-node.js'
-import { OperationNode } from '../operation-node/operation-node.js'
-import { AliasedExpression } from '../expression/expression.js'
+} from './expression-parser.ts'
+import { IdentifierNode } from '../operation-node/identifier-node.ts'
+import { OperationNode } from '../operation-node/operation-node.ts'
+import { AliasedExpression } from '../expression/expression.ts'
 import {
   AnyAliasedArrayPropertyPathWithTable,
   AnyAliasedObjectPropertyPathWithTable,
   AnyArrayPropertyPath,
   DrainOuterGeneric,
   ExtractPropertyPathType,
-} from '../util/type-utils.js'
+} from '../util/type-utils.ts'
 
 export type TableExpression<DB, TB extends keyof DB> =
   | AnyTable<DB>
